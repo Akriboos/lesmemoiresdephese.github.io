@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Καλλίων · 以弗所的回忆</title>
+<style>
+/* ═══════════════════════════════════════════════
+   Καλλίων · 以弗所的回忆
+   配色：深蓝 #1a2a4a · 白 #fdfcf8 · 酒红 #8b2942
+   字体：汉字宋体 / 古希腊文 Times New Roman
+   ═══════════════════════════════════════════════ */
+
+:root{
+  --navy:#1a2a4a;
+  --navy-deep:#0f1a30;
+  --navy-light:#2c4267;
+  --cream:#fdfcf8;
+  --white:#ffffff;
+  --wine:#8b2942;
+  --wine-light:#a83855;
+  --gold:#b8a07a;
+  --ink:#2a2a2a;
+  --muted:#6b6b6b;
+  --serif-cn:"Times New Roman","Times","SimSun","Songti SC","Noto Serif SC",serif;
+  --serif-gr:"Times New Roman","Times",serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--serif-cn);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.9;
+  overflow-x:hidden;
+  font-weight:600;
+}
+/* 所有希腊文元素统一用 Times New Roman */
+.gr,.greek,em.gr{font-family:var(--serif-gr) !important;}
+
+/* ── 首页（萨福诗扉） ─────────────────────── */
+#landing{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 1.4s ease,visibility 1.4s;
+  background:var(--navy-deep);
+}
+#landing.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+#landing .bg{
+  position:absolute;inset:0;
+  background:url('关于以弗所（城市）/网站首页背景.jpg') center/cover no-repeat;
+  opacity:.32;
+  filter:sepia(.25);
+}
+#landing .veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,26,48,.55) 0%,rgba(15,26,48,.35) 50%,rgba(15,26,48,.6) 100%);
+}
+#landing .brand{
+  position:absolute;top:2.2rem;left:0;right:0;text-align:center;
+  color:rgba(253,252,248,.92);
+  font-size:clamp(1.05rem,2.2vw,1.5rem);
+  letter-spacing:.35em;
+  font-weight:400;
+  opacity:0;animation:fadeDown 1.6s .4s ease forwards;
+}
+#landing .poem{
+  position:relative;z-index:2;text-align:center;
+  max-width:min(680px,86vw);
+  opacity:0;animation:fadeUp 2s 1s ease forwards;
+}
+#landing .poem .gr-line{
+  font-family:var(--serif-gr);
+  color:var(--wine-light);
+  font-size:clamp(1.25rem,2.8vw,1.9rem);
+  font-style:normal;
+  letter-spacing:.06em;
+  line-height:2.1;
+  margin-bottom:1.6rem;
+}
+#landing .poem .cn-line{
+  color:var(--cream);
+  font-size:clamp(1.1rem,2.2vw,1.5rem);
+  letter-spacing:.15em;
+  line-height:2;
+}
+#landing .poem .divider{
+  width:60px;height:1px;background:rgba(253,252,248,.45);
+  margin:1.8rem auto;
+}
+#landing .poem .attr{
+  color:rgba(253,252,248,.7);
+  font-size:.92rem;letter-spacing:.2em;
+}
+#landing .enter{
+  position:absolute;bottom:14%;left:0;right:0;text-align:center;z-index:2;
+  opacity:0;animation:fadeUp 2s 2s ease forwards;
+}
+#landing .enter a{
+  display:inline-block;cursor:pointer;text-decoration:none;
+  color:var(--cream);
+  font-size:1.05rem;letter-spacing:.5em;
+  padding:.8rem 2.4rem .8rem 2.9rem;
+  border:1px solid rgba(253,252,248,.4);
+  border-radius:2px;
+  transition:all .6s ease;
+  background:rgba(253,252,248,.04);
+}
+#landing .enter a:hover{
+  border-color:var(--cream);
+  background:rgba(253,252,248,.1);
+  letter-spacing:.6em;
+}
+#landing .enter .gr{
+  font-family:var(--serif-gr);
+  display:block;font-size:.85rem;letter-spacing:.3em;
+  margin-bottom:.5rem;color:rgba(253,252,248,.65);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── 主页面框架 ─────────────────────────── */
+#main{opacity:0;transition:opacity 1.6s ease;}
+#main.reveal{opacity:1;}
+
+/* 导航栏 */
+nav.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;gap:1.1rem;
+  padding:1.1rem 2rem;
+  box-shadow:0 2px 20px rgba(0,0,0,.18);
+}
+nav.topbar .logo{
+  position:absolute;left:2rem;
+  color:var(--cream);
+  font-size:1.02rem;letter-spacing:.1em;
+}
+nav.topbar a{
+  color:var(--cream);
+  text-decoration:none;
+  font-size:.95rem;letter-spacing:.05em;
+  padding:.3rem 0;position:relative;
+  transition:color .4s;
+  cursor:pointer;
+}
+nav.topbar a::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:1px;background:var(--cream);
+  transition:width .5s ease;
+}
+nav.topbar a:hover::after,nav.topbar a.active::after{width:100%;}
+
+nav.topbar a.cta{
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--gold);
+  padding:.4rem 1rem;
+  border:1.5px solid var(--gold);
+  border-radius:3px;
+  background:rgba(212,175,55,.08);
+  margin-left:.2rem;
+  transition:all .3s;
+}
+nav.topbar a.cta:hover,nav.topbar a.cta.active{
+  background:var(--gold);color:var(--navy);
+}
+nav.topbar a.cta::after{display:none;}
+
+/* ── 章节通用 ──────────────────────────── */
+section.page{
+  min-height:100vh;
+  padding:6.5rem 2rem 4rem;
+  max-width:1100px;margin:0 auto;
+  display:none;
+  animation:sectionIn 1s ease;
+}
+section.page.visible{display:block;}
+@keyframes sectionIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+section.page h2{
+  font-size:1.7rem;letter-spacing:.2em;
+  color:var(--navy);
+  margin-bottom:.6rem;
+  font-weight:600;
+}
+section.page h2 .gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--wine);font-size:1.1rem;letter-spacing:.05em;
+  display:block;margin-top:.3rem;
+}
+section.page .lede{
+  color:var(--muted);font-size:.95rem;letter-spacing:.08em;
+  margin-bottom:3rem;max-width:640px;
+}
+
+/* ── 城市图集卡片 ──────────────────────── */
+.city-intro{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:2rem;
+}
+.card{
+  background:var(--white);
+  border:1px solid #e8e4da;
+  border-radius:3px;
+  overflow:hidden;
+  transition:transform .5s ease,box-shadow .5s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(26,42,74,.12);}
+.card .imgbox{
+  height:220px;overflow:hidden;position:relative;
+  background:var(--navy-deep);
+  cursor:zoom-in;
+}
+.card .imgbox img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s ease,opacity .6s;
+  opacity:0;
+}
+.card .imgbox img.loaded{opacity:1;}
+.card .imgbox img:hover{transform:scale(1.05);}
+.card .imgbox.before::after{
+  content:'遗址今貌';
+  position:absolute;top:.7rem;left:.7rem;
+  background:rgba(26,42,74,.85);color:var(--cream);
+  font-size:.72rem;letter-spacing:.15em;padding:.2rem .6rem;
+  pointer-events:none;
+}
+.card .imgbox.after::after{
+  content:'场景还原';
+  position:absolute;top:.7rem;left:.7rem;
+  background:var(--wine);color:var(--cream);
+  font-size:.72rem;letter-spacing:.15em;padding:.2rem .6rem;
+  pointer-events:none;
+}
+.card .imgbox .zoomicon{
+  position:absolute;bottom:.7rem;right:.7rem;
+  background:rgba(15,26,48,.7);color:var(--cream);
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;opacity:0;transition:opacity .4s;
+  pointer-events:none;
+}
+.card .imgbox:hover .zoomicon{opacity:1;}
+.card .body{padding:1.4rem 1.6rem 1.6rem;}
+.card .body h3{
+  font-size:1.12rem;color:var(--navy);letter-spacing:.12em;
+  margin-bottom:.3rem;font-weight:600;
+}
+.card .body .gr-name{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--wine);font-size:.92rem;margin-bottom:.8rem;
+}
+.card .body p{
+  font-size:.92rem;color:#444;line-height:1.85;
+  text-align:justify;
+}
+
+/* 布局图区块 */
+.map-section{margin:3.5rem 0;}
+.map-section h3{
+  color:var(--navy);letter-spacing:.15em;font-size:1.15rem;
+  margin-bottom:1.2rem;
+  padding-bottom:.5rem;border-bottom:1px solid #ddd8cc;
+}
+.map-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));
+  gap:1.6rem;
+}
+.map-grid .card .imgbox{height:260px;}
+
+/* ── Lightbox 图片放大 ─────────────────── */
+#lightbox{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(10,15,30,.92);
+  display:none;align-items:center;justify-content:center;
+  cursor:zoom-out;
+  animation:lbIn .4s ease;
+}
+#lightbox.show{display:flex;}
+#lightbox img{
+  max-width:92vw;max-height:88vh;
+  object-fit:contain;border-radius:2px;
+  box-shadow:0 8px 60px rgba(0,0,0,.5);
+}
+#lightbox .lb-caption{
+  position:absolute;bottom:2rem;left:0;right:0;
+  text-align:center;color:rgba(253,252,248,.85);
+  font-size:.95rem;letter-spacing:.15em;
+}
+#lightbox .lb-close{
+  position:absolute;top:1.5rem;right:1.8rem;
+  color:rgba(253,252,248,.7);font-size:1.6rem;
+  cursor:pointer;line-height:1;
+}
+@keyframes lbIn{from{opacity:0;}to{opacity:1;}}
+
+/* ── 城市地图 ── */
+.map-wrap{max-width:1100px;margin:0 auto;}
+.map-wrap .lede{font-size:1.15rem;line-height:2;color:var(--navy);margin-bottom:2rem;}
+.map-wrap h3{
+  font-family:var(--serif-cn);font-size:1.4rem;color:var(--wine);
+  margin:2.8rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid #d4cfc0;
+  letter-spacing:.05em;
+}
+.map-wrap p{
+  font-size:1.1rem;line-height:2.1;color:#2a2a2a;
+  margin-bottom:1.2rem;text-align:justify;
+}
+.map-wrap figure{
+  margin:2rem 0;text-align:center;
+}
+.map-wrap figure img{
+  max-width:100%;border-radius:3px;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+  cursor:zoom-in;
+}
+.map-wrap figure figcaption{
+  margin-top:.7rem;font-size:.95rem;color:#6a6a6a;font-style:italic;
+  letter-spacing:.03em;
+}
+.map-wrap table{
+  width:100%;border-collapse:collapse;margin:1.5rem 0 2rem;
+  font-size:1rem;line-height:1.8;
+}
+.map-wrap table th,.map-wrap table td{
+  border:1px solid #d4cfc0;padding:.7rem 1rem;text-align:left;
+}
+.map-wrap table th{
+  background:#f5f2ea;color:var(--wine);font-weight:600;
+}
+.map-wrap .glossary{
+  background:#faf7ef;border-left:3px solid var(--gold);
+  padding:1.5rem 2rem;margin:2rem 0;
+}
+.map-wrap .glossary h4{
+  font-family:var(--serif-gr);font-size:1.15rem;color:var(--wine);
+  margin:1rem 0 .4rem;
+}
+.map-wrap .glossary p{font-size:1rem;line-height:1.9;margin-bottom:.8rem;}
+.map-wrap .user-map{
+  background:#f5f2ea;padding:2rem;border-radius:4px;margin:2rem 0;
+}
+.map-wrap .user-map img{max-width:100%;display:block;margin:0 auto;cursor:zoom-in;}
+.map-wrap .user-map .caption{margin-top:1rem;text-align:center;font-size:1rem;color:#6a6a6a;font-style:italic;}
+
+/* ── 文献畅读 ──────────────────────────── */
+.lit-tabs{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem;
+}
+.lit-tabs button{
+  font-family:var(--serif-cn);
+  background:transparent;border:1px solid #ccc6b8;
+  color:var(--navy);font-size:.9rem;letter-spacing:.15em;
+  padding:.55rem 1.2rem;cursor:pointer;border-radius:2px;
+  transition:all .4s;
+}
+.lit-tabs button:hover{border-color:var(--navy);}
+.lit-tabs button.on{
+  background:var(--navy);color:var(--cream);border-color:var(--navy);
+}
+.lit-panel{display:none;animation:sectionIn .7s ease;}
+.lit-panel.on{display:block;}
+
+.lit-search{
+  margin-bottom:2rem;
+}
+.lit-search input{
+  font-family:var(--serif-cn);
+  width:100%;padding:.7rem 1rem;
+  border:1px solid #ccc6b8;border-radius:2px;
+  font-size:.95rem;background:var(--white);
+}
+.lit-search input:focus{outline:none;border-color:var(--navy-light);}
+
+.lit-entry{
+  background:var(--white);border:1px solid #eae6dc;
+  padding:1.2rem 1.5rem;margin-bottom:1rem;border-radius:2px;
+  transition:border-color .4s;
+}
+.lit-entry:hover{border-color:var(--navy-light);}
+.lit-entry .src{
+  font-size:.85rem;color:var(--wine);letter-spacing:.05em;
+  margin-bottom:.6rem;
+}
+.lit-entry .src .period{
+  color:var(--muted);font-size:.8rem;margin-left:.5rem;
+}
+.lit-entry .gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--navy);font-size:1rem;
+  line-height:1.9;margin-bottom:.6rem;
+  display:block;
+}
+.lit-entry .zh{
+  font-size:.93rem;color:#333;line-height:1.9;
+  text-align:justify;
+}
+
+.lit-count{
+  color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;
+  letter-spacing:.08em;
+}
+
+/* ── 碑铭板块 ──────────────────────────── */
+.insc-entry{
+  background:var(--white);border:1px solid #eae6dc;
+  padding:1.3rem 1.6rem;margin-bottom:1.2rem;border-radius:2px;
+  transition:border-color .4s;
+}
+.insc-entry:hover{border-color:var(--navy-light);}
+.insc-entry .insc-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem;
+}
+.insc-entry .insc-id{
+  font-family:var(--serif-gr);font-weight:600;
+  color:var(--wine);font-size:1rem;letter-spacing:.05em;
+}
+.insc-entry .insc-find{
+  font-size:.82rem;color:var(--muted);
+  letter-spacing:.05em;
+}
+.insc-entry .insc-find::before{
+  content:'📍 ';
+}
+.insc-entry .insc-gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--navy);font-size:1rem;
+  line-height:2;margin-bottom:.6rem;
+  display:block;
+}
+.insc-entry .insc-note{
+  font-size:.85rem;color:#666;line-height:1.8;
+  border-top:1px dashed #ddd8cc;padding-top:.6rem;margin-top:.6rem;
+}
+.insc-entry .toggle-zh{
+  background:var(--navy);color:var(--cream);
+  border:none;padding:.35rem .9rem;font-size:.82rem;
+  letter-spacing:.1em;cursor:pointer;border-radius:2px;
+  font-family:var(--serif-cn);
+  transition:background .3s;
+}
+.insc-entry .toggle-zh:hover{background:var(--navy-light);}
+.insc-entry .insc-zh{
+  display:none;font-size:.93rem;color:#333;line-height:1.9;
+  text-align:justify;margin-top:.6rem;
+  animation:sectionIn .5s ease;
+}
+.insc-entry .insc-zh.show{display:block;}
+
+/* ── 故事占位 ──────────────────────────── */
+.story-placeholder{
+  text-align:center;padding:5rem 2rem;
+  color:var(--muted);
+}
+.story-placeholder .icon{
+  font-size:3rem;margin-bottom:1.5rem;opacity:.4;
+}
+.story-placeholder h3{
+  color:var(--navy);font-size:1.3rem;letter-spacing:.2em;
+  margin-bottom:1rem;font-weight:600;
+}
+.story-placeholder p{
+  max-width:480px;margin:0 auto;line-height:2;
+  font-size:.95rem;
+}
+.story-placeholder .gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--wine);margin-top:1.5rem;font-size:1rem;
+}
+
+/* ── 页脚 ──────────────────────────── */
+footer{
+  text-align:center;padding:2.5rem 1rem;
+  color:var(--muted);font-size:.82rem;letter-spacing:.15em;
+  border-top:1px solid #e8e4da;
+}
+footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
+
+/* ── Kallion对话页 ── */
+#dialogue-page{
+  position:fixed;inset:0;z-index:200;
+  background:linear-gradient(135deg,#0f1a30 0%,#1a2a4a 50%,#0f1a30 100%);
+  display:none;
+}
+#dialogue-page.show{display:flex;}
+#dialogue-page .dialogue-layout{
+  display:flex;width:100%;height:100%;
+  align-items:stretch;
+}
+#dialogue-page .portrait-col{
+  flex:0 0 38%;
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+}
+#dialogue-page .kallion-portrait{
+  width:100%;max-width:420px;
+  height:auto;max-height:88vh;
+  object-fit:contain;object-position:center top;
+  border-radius:8px;
+  border:3px solid rgba(212,175,55,.5);
+  box-shadow:0 0 60px rgba(212,175,55,.25),0 10px 40px rgba(0,0,0,.6);
+}
+#dialogue-page .chat-col{
+  flex:1;display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:2rem 3rem 2rem 1rem;
+  gap:1rem;overflow-y:auto;
+}
+/* Kallion气泡 — 左侧 */
+#dialogue-page .bubble{
+  max-width:75%;
+  padding:1.2rem 1.6rem;
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+#dialogue-page .bubble.show{opacity:1;transform:translateY(0);}
+#dialogue-page .bubble.kallion{
+  align-self:flex-start;
+  background:rgba(253,252,248,.95);
+  border-bottom-left-radius:4px;
+}
+#dialogue-page .bubble.player{
+  align-self:flex-end;
+  background:rgba(212,175,55,.92);
+  border-bottom-right-radius:4px;
+}
+#dialogue-page .bubble .bubble-text{
+  font-family:var(--serif-gr);font-style:normal;
+  color:#4a2a5a;font-size:1.1rem;line-height:1.9;
+}
+#dialogue-page .bubble.player .bubble-text{color:#3a1a4a;}
+#dialogue-page .bubble .bubble-zh{
+  display:none;margin-top:.7rem;padding-top:.7rem;
+  border-top:1px dashed rgba(255,255,255,.25);
+  font-family:var(--serif-cn);font-weight:600;
+  color:#ffffff;font-size:.95rem;line-height:1.8;
+}
+#dialogue-page .bubble.kallion .bubble-zh{color:#000000;}
+#dialogue-page .bubble.player .bubble-zh{color:#ffffff;}
+#dialogue-page .bubble .toggle-zh{
+  display:inline-block;margin-bottom:.5rem;
+  background:none;border:1px solid currentColor;
+  padding:.2rem .6rem;font-size:.75rem;cursor:pointer;
+  border-radius:3px;font-family:var(--serif-cn);
+  opacity:.7;
+}
+#dialogue-page .bubble .toggle-zh:hover{opacity:1;}
+#dialogue-page .bubble.zh-on .bubble-zh{display:block;}
+#dialogue-page .choices{
+  display:flex;flex-direction:column;gap:.6rem;
+  margin-top:.5rem;
+}
+#dialogue-page .choice-btn{
+  background:rgba(253,252,248,.12);
+  border:1px solid rgba(212,175,55,.4);
+  border-radius:8px;padding:.8rem 1.2rem;
+  font-family:var(--serif-gr);font-style:normal;
+  color:rgba(253,252,248,.9);font-size:.95rem;line-height:1.7;
+  cursor:pointer;text-align:left;
+  transition:all .3s;
+  opacity:0;transform:translateY(10px);
+}
+#dialogue-page .choice-btn.show{opacity:1;transform:translateY(0);}
+#dialogue-page .choice-btn:hover{
+  background:rgba(212,175,55,.25);border-color:var(--gold);
+}
+#dialogue-page .choice-btn .choice-label{
+  font-family:var(--serif-cn);font-style:normal;font-weight:600;
+  color:var(--gold);margin-right:.5rem;
+}
+#dialogue-page .progress-dots{
+  position:absolute;bottom:1.2rem;right:2rem;
+  display:flex;gap:.4rem;
+}
+#dialogue-page .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,.2);
+}
+#dialogue-page .dot.active{background:var(--gold);}
+#dialogue-page .dot.done{background:rgba(212,175,55,.5);}
+#skipDialogue{
+  position:fixed;top:1.2rem;right:1.5rem;z-index:100;
+  background:rgba(255,255,255,.85);color:var(--wine);
+  border:1px solid var(--wine);border-radius:2px;
+  padding:.45rem 1rem;font-size:.85rem;letter-spacing:.1em;
+  font-family:var(--serif-cn);cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.1);
+  transition:all .3s;
+}
+#skipDialogue:hover{background:var(--wine);color:#fff;}
+
+/* ── 页面锁定状态 ── */
+.locked{position:relative;pointer-events:none;opacity:.6;}
+.locked::after{
+  content:'🔒 对话解锁中';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(15,26,48,.9);color:var(--gold);
+  padding:.5rem 1rem;border-radius:4px;
+  font-size:.9rem;letter-spacing:.1em;
+  z-index:5;
+}
+
+/* ── 响应式 ──────────────────────────── */
+@media(max-width:768px){
+  nav.topbar{gap:1.2rem;padding:1rem;}
+  nav.topbar .logo{position:static;margin-bottom:.3rem;}
+  nav.topbar{flex-wrap:wrap;}
+  .city-intro,.map-grid{grid-template-columns:1fr;}
+  section.page{padding:6rem 1.2rem 3rem;}
+}
+
+/* ── 双选项子菜单 ──────────────────────── */
+.sub-nav{
+  display:flex;gap:1.5rem;margin-bottom:2.5rem;
+  border-bottom:1px solid #ddd8cc;padding-bottom:1rem;
+}
+.sub-nav a{
+  text-decoration:none;color:var(--navy);
+  font-size:1rem;letter-spacing:.15em;
+  padding:.5rem 1.2rem;border-radius:2px;
+  transition:all .4s;cursor:pointer;
+  background:transparent;border:1px solid #ccc6b8;
+}
+.sub-nav a:hover{border-color:var(--navy);background:rgba(26,42,74,.05);}
+.sub-nav a.active{
+  background:var(--navy);color:var(--cream);
+  border-color:var(--navy);
+}
+
+/* ── 交互地图 ──────────────────────────── */
+.map-interactive{
+  position:relative;
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:0 8px 30px rgba(26,42,74,.2);
+  background:#000;
+}
+.map-interactive img.map-bg{
+  width:100%;height:auto;display:block;
+}
+.map-interactive .nav-ball{
+  position:absolute;
+  width:48px;height:48px;
+  border-radius:50%;
+  background:radial-gradient(circle,#ff5555 0%,#cc0000 70%,#990000 100%);
+  border:4px solid #fff;
+  box-shadow:0 0 25px rgba(255,0,0,.9),0 0 50px rgba(255,0,0,.5),0 4px 15px rgba(0,0,0,.4);
+  cursor:grab;
+  z-index:10;
+  transition:box-shadow .3s,transform .2s;
+}
+.map-interactive .nav-ball:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 35px rgba(255,0,0,1),0 0 70px rgba(255,0,0,.7),0 4px 20px rgba(0,0,0,.5);
+}
+.map-interactive .nav-ball:active{cursor:grabbing;}
+.map-interactive .nav-ball.dragging{
+  transform:scale(1.25);
+  box-shadow:0 0 40px rgba(255,0,0,1),0 0 80px rgba(255,0,0,.8);
+}
+.map-interactive .landmark{
+  position:absolute;
+  width:40px;height:40px;
+  transform:translate(-50%,-50%);
+  cursor:pointer;
+  z-index:5;
+}
+.map-interactive .landmark .pin{
+  width:100%;height:100%;
+  border-radius:50% 50% 50% 0;
+  background:rgba(139,41,66,.9);
+  transform:rotate(-45deg);
+  border:2px solid #fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+  transition:all .4s;
+  display:flex;align-items:center;justify-content:center;
+}
+.map-interactive .landmark .pin::after{
+  content:'';
+  width:12px;height:12px;
+  border-radius:50%;
+  background:#fff;
+}
+.map-interactive .landmark:hover .pin{
+  background:var(--wine-light);
+  transform:rotate(-45deg) scale(1.2);
+}
+.map-interactive .landmark .label{
+  position:absolute;
+  top:-28px;left:50%;
+  transform:translateX(-50%);
+  background:rgba(15,26,48,.9);
+  color:var(--cream);
+  padding:.2rem .6rem;
+  font-size:.72rem;
+  white-space:nowrap;
+  border-radius:2px;
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.map-interactive .landmark:hover .label{opacity:1;}
+
+/* Kallion's home — label always visible below the pin */
+.map-interactive .landmark.home-pin .label{
+  top:48px;
+  opacity:1;
+  background:rgba(139,41,66,.95);
+  font-size:.78rem;
+  padding:.25rem .7rem;
+}
+
+/* ── 还原图Lightbox ────────────────────── */
+#recon-lightbox{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.92);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;
+  cursor:zoom-out;
+}
+#recon-lightbox.show{display:flex;}
+#recon-lightbox img{
+  max-width:90vw;max-height:70vh;
+  border-radius:4px;
+  box-shadow:0 10px 60px rgba(0,0,0,.6);
+}
+#recon-lightbox .recon-caption{
+  color:var(--cream);
+  margin-top:1.5rem;
+  text-align:center;
+  max-width:600px;
+}
+#recon-lightbox .recon-caption h3{
+  font-size:1.2rem;letter-spacing:.15em;
+  margin-bottom:.5rem;
+}
+#recon-lightbox .recon-caption p{
+  font-size:.9rem;line-height:1.8;
+  opacity:.85;
+}
+#recon-lightbox .recon-close{
+  position:absolute;top:1.5rem;right:1.8rem;
+  color:rgba(253,252,248,.8);
+  font-size:2rem;cursor:pointer;
+  line-height:1;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 首页：萨福诗扉 ═══════════ -->
+<div id="landing">
+  <div class="bg"></div>
+  <div class="veil"></div>
+  <div class="brand"><span class="gr">Καλλιων</span> · 以弗所的回忆</div>
+  <div class="poem">
+    <div class="gr-line">μνασασθαι τινα φαιμι και ἕτερον ἀμμεων.</div>
+    <div class="divider"></div>
+    <div class="cn-line">我说，会有人记得我们。</div>
+    <div class="divider"></div>
+    <div class="attr">—— 萨福，前七世纪</div>
+  </div>
+  <div class="enter">
+    <a id="enterBtn"><span class="gr">εἴσοδος</span>进入</a>
+  </div>
+</div>
+
+<!-- ═══════════ 主页面 ═══════════ -->
+<div id="main">
+
+  <nav class="topbar">
+    <div class="logo"><span class="gr">Καλλιων</span> · 以弗所的回忆</div>
+    <a data-page="city" class="active">关于城市</a>
+    <a data-page="map">城市地图</a>
+    <a data-page="history">以弗所的历史</a>
+    <a data-page="ancient">古城掠影</a>
+    <a data-page="life">以弗所的生活</a>
+    <a data-page="about">以弗所与我</a>
+    <a data-page="lit">文献畅读</a>
+    <a data-page="story" class="cta">了解我的故事</a>
+  </nav>
+
+  <!-- ── 关于城市 ── -->
+  <section id="page-city" class="page visible">
+    <h2>关于城市
+      <span class="gr">Ἐφεσος · Ephesus</span>
+    </h2>
+    <p class="lede">从爱琴海东岸的港湾到卡尔斯特河畔的平原，以弗所曾是伊奥尼亚最显赫的城邦之一。</p>
+
+    <!-- 双选项子菜单 -->
+    <div class="sub-nav">
+      <a id="sub-stop" class="active">定点驻足</a>
+      <a id="sub-walk">跟随 Kallion</a>
+    </div>
+
+    <!-- 定点驻足（原城市图集） -->
+    <div id="city-stop">
+    <p class="lede">这里有阿尔忒弥斯神庙的圣火，有凯尔苏斯图书馆的书卷，有海港大剧院的回声——今与昔，在此重叠。点击任意图片可查看大图。</p>
+
+    <div class="city-intro">
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/以弗所全城俯瞰.jpg"><img src="关于以弗所（城市）/以弗所全城俯瞰.jpg" alt="以弗所还原全景"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>全城俯瞰</h3>
+          <div class="gr-name">Ἐφεσος · 全景</div>
+          <p>以弗所坐落于爱琴海东岸、卡尔斯特河（Cayster）河口平原，背靠科勒索斯山（Coressus）。罗马帝国时期，城市依山面港，沿库瑞忒斯大街（Curetes Street）自海港向德尔斐尼乌斯神殿方向铺展，是小亚细亚西岸最繁华的都市之一。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/图书馆今貌.jpg"><img src="关于以弗所（城市）/图书馆今貌.jpg" alt="凯尔苏斯图书馆今貌"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>凯尔苏斯图书馆</h3>
+          <div class="gr-name">Βιβλιοθηκη του Κιρσου · Celsus Library</div>
+          <p>建于公元110年前后，为纪念亚细亚总督凯尔苏斯·波勒米阿努斯而建。曾藏书约一万二千卷，是古典世界三大图书馆之一。立面以美德女神雕像装饰，如今残存的立面仍以其精妙的透视结构闻名于世。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/凯尔苏斯图书馆（场景还原）.jpg"><img src="关于以弗所（城市）/凯尔苏斯图书馆（场景还原）.jpg" alt="凯尔苏斯图书馆还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>图书馆场景还原</h3>
+          <div class="gr-name">Ἀναπαραστασις</div>
+          <p>还原图展示了图书馆昔日的宏伟面貌：双层立面、立柱与壁龛中的书卷柜。凯尔苏斯本人的石棺葬于地下室内——这座建筑既是学问的殿堂，也是一座庄严的陵墓。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/海港大剧院（还原）.jpg"><img src="关于以弗所（城市）/海港大剧院（还原）.jpg" alt="海港大剧院还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>海港大剧院</h3>
+          <div class="gr-name">Θεατρον · Great Theatre</div>
+          <p>依山而建，可容纳约两万五千名观众，是古代世界最大的剧场之一。从希腊化时期始建，历经罗马帝国扩建。剧场面向昔日海港大道——使徒保罗曾在此面对银匠的喧嚣（《使徒行传》十九章），古希腊的回声在此与早期基督教的布道交织。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/海港大剧院今貌.jpg"><img src="关于以弗所（城市）/海港大剧院今貌.jpg" alt="海港大剧院今貌"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>大剧院今貌</h3>
+          <div class="gr-name">Θεατρον σημερον</div>
+          <p>如今剧场的阶梯席位仍历历可数，石阶上的风化痕迹诉说着两千年的沧桑。每年夏季，这里仍举办以弗所艺术节——古代的回声从未真正消散。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/阿尔忒弥斯神庙（还原）.jpg"><img src="关于以弗所（城市）/阿尔忒弥斯神庙（还原）.jpg" alt="阿尔忒弥斯神庙还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>阿尔忒弥斯神庙</h3>
+          <div class="gr-name">Ἀρτεμισιον · Temple of Artemis</div>
+          <p>古代世界七大奇迹之一。神庙建于公元前四世纪，以弗所人的阿尔忒弥斯是融合了安纳托利亚母神崇拜的丰饶女神。公元前356年，赫罗斯特拉托斯为求名而纵火焚毁神庙——据说那一夜，正是亚历山大诞生之夜。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/神殿遗址.jpg"><img src="关于以弗所（城市）/神殿遗址.jpg" alt="阿尔忒弥斯神庙遗址"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>神庙遗址</h3>
+          <div class="gr-name">Ἐρειπια</div>
+          <p>今日仅剩一根重新拼凑的立柱矗立在沼泽般的原地。当年一百二十七根大理石柱环绕的恢弘神殿，如今只余这一根孤柱，与遍地残石——正如斯特拉波所言，"万城都崇拜以弗所的阿尔忒弥斯"，而神庙本身已沉入大地。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/Kuretes大街（还原）.jpg"><img src="关于以弗所（城市）/Kuretes大街（还原）.jpg" alt="Kuretes大街还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>库瑞忒斯大街</h3>
+          <div class="gr-name">Ὁδος τῳν Κουρητῳν · Curetes Street</div>
+          <p>从哈德良门通往图书馆的石板大道，是罗马时期以弗所的主街。两侧排列着商铺、住宅与纪念碑——爱奥尼亚柱式的廊柱、马赛克铺就的庭院、墙上残留的灰泥壁画，都在诉说昔日行人如织的繁华。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/Kuretes大街（原貌）.jpg"><img src="关于以弗所（城市）/Kuretes大街（原貌）.jpg" alt="Kuretes大街今貌"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>大街今貌</h3>
+          <div class="gr-name">Ὁδος σημερον</div>
+          <p>石板路仍在，只是行人换成了追寻历史的访客。两侧的墙基与拱门沉默地伫立，偶尔在残垣间发现一枚古罗马铜钱的锈迹，仿佛是时间遗落的一句悄悄话。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/哈德良门.jpg"><img src="关于以弗所（城市）/哈德良门.jpg" alt="哈德良门"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>哈德良门</h3>
+          <div class="gr-name">Πυλη του Ἁδριανου · Gate of Hadrian</div>
+          <p>建于公元二世纪，纪念哈德良皇帝的巡幸。这座拱门矗立在库瑞忒斯大街的起点，拱门上的提丰浮雕与装饰性的人字墙，是弗拉维时期以弗所建筑装饰艺术的代表作。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/哈德良喷泉（还原）.jpg"><img src="关于以弗所（城市）/哈德良喷泉（还原）.jpg" alt="哈德良门"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>哈德良门</h3>
+          <div class="gr-name">Κρηνη του Ἁδριανου · Fountain of Hadrian</div>
+          <p>位于大街转角处的八角形喷泉，是罗马城市供水系统的精致缩影。昔日清泉从大理石浮雕间涌出，为往来行人提供甘泉——如今水脉已断，但喷泉的轮廓仍可辨认。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/高级住宅区.jpg"><img src="关于以弗所（城市）/高级住宅区.jpg" alt="高级住宅区"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>高级住宅区</h3>
+          <div class="gr-name">Οἰκιες τῳν Πλακῳν · Terrace Houses</div>
+          <p>依山而建的贵族宅邸，墙面饰有精美的灰泥壁画与马赛克地板。从私人浴室到中庭花园，这些"台地住宅"展示了罗马帝国时期以弗所上流社会的日常生活——壁画上的葡萄藤、诗人与神话场景，历久弥新。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/议会厅(odeion).jpg"><img src="关于以弗所（城市）/议会厅(odeion).jpg" alt="议会厅"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>议会厅（Odeion）</h3>
+          <div class="gr-name">Ὠδειον · Odeion / Bouleuterion</div>
+          <p>这座半圆形的小型剧场兼议事厅，可容纳约一千四百人。既是城邦议事会的集会场所，也是小型音乐演出的场地——以弗所的政治与艺术，在此共享同一片石阶。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/神殿（还原）.jpg"><img src="关于以弗所（城市）/神殿（还原）.jpg" alt="德尔斐尼乌斯神殿还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>德尔斐尼乌斯神殿</h3>
+          <div class="gr-name">Δελφινιον · Temple of Delphinian Apollo</div>
+          <p>位于城市北端、海港大道旁的阿波罗神殿。据传说，爱奥尼亚建城者安德罗克罗斯（Androclus）在此建立最初的祭坛——以弗所的建城神话，便从这里开始。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/Nike.jpg"><img src="关于以弗所（城市）/Nike.jpg" alt="Nike雕像"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>胜利女神 Nike</h3>
+          <div class="gr-name">Νικη · Nike</div>
+          <p>散落在遗址中的 Nike 残雕——展开双翼的胜利女神，是希腊化时期以弗所雕塑艺术的杰作。她曾装饰在喷泉、拱门与纪念碑上，如今只余优雅的衣褶与翅膀的纹路，仍令人联想到她飞翔的姿态。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 城市布局图 -->
+    <div class="map-section">
+      <h3>城市布局与线路</h3>
+      <div class="map-grid">
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/以弗所城市布局2.png"><img src="关于以弗所（城市）/以弗所城市布局2.png" alt="以弗所城市布局图"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>城市布局图</h3>
+            <p>罗马时期以弗所的城市格局：从海港大道到库瑞忒斯大街，从大剧院到图书馆，从住宅区到阿尔忒弥斯神庙——城市的脉络如同一幅展开的地图，每一条街道都通向一段历史。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/以弗所全景--线路图.png"><img src="关于以弗所（城市）/以弗所全景--线路图.png" alt="以弗所游览线路图"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>遗址线路图</h3>
+            <p>今日考古遗址的参观路线：从上入口进入，沿库瑞忒斯大街下行，经哈德良门、住宅区、图书馆，最终抵达大剧院与海港遗址。两千年后的我们，仍沿着古人的足迹行走。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 今昔对比 -->
+    <div class="map-section">
+      <h3>今昔对照</h3>
+      <div class="map-grid">
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/图书馆今昔对比.jpg"><img src="关于以弗所（城市）/图书馆今昔对比.jpg" alt="图书馆今昔对比"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>图书馆 · 今与昔</h3>
+            <p>同一座立面，两个时代。昔日的金碧辉煌与今日的残柱断壁——时间在同一面墙上留下了两种笔迹。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/panorama.jpg"><img src="关于以弗所（城市）/panorama.jpg" alt="以弗所全景"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>今日全景</h3>
+            <p>从科勒索斯山坡俯瞰遗址——曾经繁忙的港口已淤塞为沼泽，曾经宏伟的神殿已化为田畴。但石头仍在，沉默而坚定。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div><!-- /city-stop -->
+
+    <!-- 跟随Kallion（交互地图） -->
+    <div id="city-walk" style="display:none;">
+      <p class="lede">拖动红色导航球，在以弗所的遗址图上巡游。当你经过重要地标时，点击酒红色图钉即可查看该处的历史还原图。</p>
+      <div class="map-interactive" id="mapBox">
+        <img class="map-bg" src="关于以弗所（城市）/以弗所城市布局2.png" alt="以弗所城市布局图">
+        <div class="nav-ball" id="navBall" style="left:50%;top:50%;"></div>
+        <!-- 地标由JS动态生成 -->
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:1rem;letter-spacing:.1em;">
+        💡 提示：拖动红色圆点漫游全城 · 点击酒红色图钉查看历史还原
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ── 城市地图 ── -->
+  <section id="page-map" class="page">
+    <h2>城市地图
+      <span class="gr">Χαρτης Εφεσου · Map of Ephesus</span>
+    </h2>
+    <div class="map-wrap">
+
+      <p class="lede">古<strong>以弗所</strong>坐落于<strong>两座山丘之间的山谷</strong>中，其被泥沙淤塞的<strong>港口</strong>则位于下方的平原之上。本节沿着<strong>古街道</strong>，从遗址的最高处一路下行至最低处，随后再将目光投向<strong>城墙之外</strong>。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f1-commercial-agora.webp" alt="商业广场远眺，远山如黛">
+        <figcaption>图1 · 商业广场，远处可见环绕的群山。</figcaption>
+      </figure>
+
+      <h3>由一门到一门</h3>
+      <p>地图标示出古街道的序列，实地参观时请跟随地面上的指示牌。点击地图可放大，点击某个驻足点可阅读其介绍。</p>
+      <p>以弗所的废墟并非该地最早的城市。它们属于亚历山大的继业者之一——<strong>利西马科斯</strong>（Lysimachus）——于公元前三世纪初在<strong>帕纳伊尔山</strong>（Panayırdağ）与<strong>布于尔布于尔山</strong>（Bülbüldağ）之间的低地上所规划的新城区；这两座山丘在古典时代分别被称为皮翁山（Pion）与普雷翁山（Preon）。沿该山谷向下，一条缓缓倾斜的街道贯穿始终——<strong>库里特斯街</strong>（Curetes Street）——其终点即<strong>塞尔苏斯图书馆</strong>。自图书馆广场，大理石街通向<strong>大剧场</strong>；自大剧场，一条列柱大道直抵旧港。一旦把握了这一条"脊柱"，整个遗址便豁然开朗。</p>
+
+      <h3>以弗所在土耳其地图上的何处？</h3>
+      <p>在土耳其地图上，可于<strong>安纳托利亚西缘</strong>、<strong>伊兹密尔</strong>（İzmir）以南寻得。遗址即位于<strong>塞尔丘克镇</strong>（Selçuk）外缘，该镇为伊兹密尔省的一个区；距<strong>伊兹密尔阿德纳·曼德雷斯机场</strong>（Adnan Menderes Airport）公路里程约 62 公里。以弗所曾为<strong>港口</strong>，但如今<strong>海面已退至以西约 5 公里处</strong>。</p>
+
+      <h3>布局：一座格网与一条斜线</h3>
+      <p><strong>利西马科斯的城墙</strong>沿<strong>布于尔布于尔山脊</strong>蜿蜒，所围起的设防区域<strong>长逾 4 公里、宽 2 公里</strong>。在其内部，希腊化时代城区的街道以<strong>规整的格网</strong>呈直角相交。</p>
+      <p>唯独<strong>库里特斯街</strong>无视此格网。它斜向穿过整座城市，考古学家据此判断：<strong>这条路线早于格网本身</strong>，曾是为<strong>阿耳忒弥斯神巡行</strong>所辟的<strong>仪仗大道</strong>。参观前只需记住这一条线即可：古城之内，几乎所有建筑或立于其上，或自其一端可达。</p>
+      <p>有城墙的城市只是<strong>世界遗产保护范围</strong>的一部分。2015 年的列入文书将该遗产划分为<strong>四个独立组成部分</strong>：<strong>丘库里丘史前遗址</strong>（Çukuriçi Höyük，1.5 公顷）、<strong>古城本身</strong>（614.76 公顷）、<strong>阿亚索鲁克山</strong>（Ayasuluk，含阿耳忒弥斯神庙与中世纪城镇，45.82 公顷），以及<strong>圣母玛利亚故居</strong>（0.55 公顷）。四部分合计 662.62 公顷，外围环绕 1,246.3 公顷的<strong>缓冲地带</strong>。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f2-library-hillside.webp" alt="自山坡俯瞰图书馆与下城">
+        <figcaption>图2 · 图书馆与下城，自山坡俯瞰。</figcaption>
+      </figure>
+
+      <h3>以弗所的入口何在？</h3>
+      <p>以弗所有两处入口，各设售票处：北侧临塞尔丘克方向的<strong>下门</strong>（Lower Gate），以及南侧的<strong>上门</strong>（Upper Gate）。门票价格、开放时间与修复闭馆变动频繁，故另在"门票与开放时间"页上保持实时更新，并注明每次核查的日期。南入口常被冠以"马格涅西亚门"之名，但真正的马格涅西亚门——全城中最大的城门——尚在以南约 300 米的旧道上，通往马格涅西亚（Magnesia）。</p>
+      <p>分隔两端的是高度。仅库里特斯街本身即落差约 20 米：自顶端海拔约 30 米，至图书馆处已不足 10 米。因此，自上门起行意味着大部分路程皆为下坡——规划参观时应将此纳入权衡。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f3-harbour-street.webp" alt="列柱夹道的宽阔大理石街">
+        <figcaption>图3 · 海港大道，后世朝向古港的纪念性引道。</figcaption>
+      </figure>
+
+      <h3>上城：自马格涅西亚门至图密善广场</h3>
+      <p>马格涅西亚门长期被误认为利西马科斯防御工事的一部分——这是以弗所诸多"以讹传讹"中的典型一例。J. T. Wood 于 1869 年发掘出它，但直至 2008–2009 年的发掘才确认其建于公元前约 100 年。</p>
+      <p><strong>国家广场（State Agora）。</strong>在其罗马形态下，该广场约 58 × 155 米，四周环以柱厅。北侧由<strong>巴西利卡柱廊</strong>（Basilike Stoa）封闭，该柱廊于公元 11 年由 C. Sextilius Pollio 及其家族奉献，其爱奥尼亚式柱头雕有牛头装饰；其长度通常被定为约 167 米，但已发表的 160 米与 195 米两种数据所测量的范围未必一致。广场中央曾有一座小型神庙。旧日标签"伊西斯神庙"已让位于更为谨慎的读法——一座奥古斯都时期的圣所，可能供奉被神化的尤利乌斯·恺撒与罗马女神（Roma），或供奉奥古斯都本人。</p>
+      <p><strong>议事会堂（Bouleuterion）。</strong>紧邻广场的是一座小型剧场，常被称为<strong>奥德翁</strong>（Odeon）。但它实为议事会堂：一则铭文显示，至迟于公元 128/129 年此处已有一座议事会堂；P. Vedius Antoninus 于二世纪中叶对其加以修缮，而非始建。该会堂有屋顶，跨度约 28 米，按现存排数推算可容逾 1,600 人。</p>
+      <p><strong>普里塔涅翁（Prytaneion）。</strong>此为城邦行政机构聚会之所，赫斯提亚（Hestia）的神圣炉火在此长明。在以弗所，炉火由<strong>库里特斯祭司</strong>（Curetes）守护，其名被镌刻于建筑的立柱之上。Franz Miltner 于 1955 年发现普里塔涅翁，翌年予以确认。其中曾埋藏着以弗所阿耳忒弥斯的大理石神像——其中"巨像"与"美神像"皆在其列；二者今藏于塞尔丘克的以弗所博物馆。</p>
+      <p><strong>塞巴斯托伊神庙（Temple of the Sebastoi）。</strong>曾被称为图密善神庙，于公元 89/90 年奉献；借此，以弗所首次获得"<strong>新科罗斯</strong>"（neokoros，即官方指定的皇帝神庙监护人）之头衔。它拔建于一座人工台地上，台地由拱顶地下室支撑。</p>
+      <p><strong>Memmius 与 Pollio 纪念碑。</strong>盖乌斯·Memmius——独裁者苏拉的外孙——于奥古斯都时期建造 Memmius 纪念碑，以纪念其家族三代。Pollio 纪念碑建于公元 97 年，所纪念者即那位出资修建巴西利卡柱廊与一条引水渠的 C. Sextilius Pollio。陈列于此的"波吕斐摩斯群像"最初立于广场神庙的山墙之上。图密善广场旁的 Hydreion（水泉）有铭文将其年代定为公元 198–211 年。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f4-state-agora-odeon.webp" alt="国家广场巴西利卡柱廊残柱，后为奥德翁">
+        <figcaption>图4 · 国家广场的巴西利卡柱廊，后景为奥德翁。</figcaption>
+      </figure>
+
+      <h3>库里特斯街：遗址的"脊柱"</h3>
+      <p><strong>库里特斯街</strong>自赫拉克勒斯门起，至图书馆止。以弗所人很可能称其为 Embolos（"插地"或"插入"）；今名借自库里特斯祭司名录——该名录最初刻于普里塔涅翁，后被改作建材，沿此街重复使用。其最晚期路面宽 6–8 米，两侧列柱柱厅深 3.5–5 米，坡度约 10%。</p>
+      <p><strong>赫拉克勒斯门。</strong>顶端那座门属古典晚期。它收窄了街道、禁止车辆通行；其赫拉克勒斯披狮皮的浮雕为二世纪遗物的再利用。</p>
+      <p><strong>图拉真泉（Nymphaeum of Trajan）。</strong>Ti. Claudius Aristion 与其妻 Julia Lydia Laterane 将此泉奉献于阿耳忒弥斯与图拉真，并资助了一条长达 210 斯塔德（stadium）的引水道。其舞台式立面高约 9.5 米，立于近 12 米长的水池之后；中央壁龛内有图拉真像，据残存的一足推算高约 4 米。</p>
+      <p><strong>哈德良神庙。</strong>该神庙由 Publius Quintilius Valens Varius 与其妻、女共同奉献，献辞中并列阿耳忒弥斯、哈德良与以弗所人民。神庙与后方的浴场建筑为成对设计。</p>
+      <p><strong>斯科拉斯蒂卡浴场与公共厕所。</strong>"Varius 浴场"与"斯科拉斯蒂卡浴场"实为同一组建筑。Varius 于一、二世纪之交建造；其后一位名为 Scholastica 的基督教妇女加以修缮——学者对其年代意见相左达一个多世纪：一说约公元 400 年，一说六世纪上半叶；她的坐像（今已失头）仍立于壁龛之中。一世纪的公共厕所位于库里特斯街与大理石街交汇处附近，其大理石坐席架于冲水渠道之上，渠道绕中央露天水池一周。</p>
+      <p><strong>露台房屋（Terrace Houses）。</strong>在街道上方的坡地上，2 号露台房屋是一组约 4,000 平方米的建筑群，含七户人家，每户皆为沿三层台地拾级而建的列柱天井宅。1999/2000 年，露台房屋被加盖保护屋顶。</p>
+      <p><strong>八角墓与英雄祠。</strong>八角墓（Octagon）为八边形大理石墓，建于公元前一世纪晚期；其方形基座是此处唯一幸存的部分。其旁即所谓"安德罗克洛斯英雄祠"（Heroon of Androklos），为一座希腊化时代的 U 形建筑，后被改建为喷泉。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f5-curetes-street.webp" alt="库里特斯街自图书馆向国家广场抬升">
+        <figcaption>图5 · 库里特斯街自塞尔苏斯图书馆拾级而上至国家广场，两侧林立纪念建筑与店铺立面。</figcaption>
+      </figure>
+
+      <h3>图书馆广场与商业广场</h3>
+      <p>库里特斯街终点即<strong>塞尔苏斯图书馆</strong>——它为纪念提比略·尤利乌斯·塞尔苏斯·波莱梅亚努斯（Tiberius Julius Celsus Polemaeanus）而建，本人则安息于其后殿下方的墓室之中。其门窗朝东开启，故立面迎朝阳。</p>
+      <p>紧邻图书馆、位于商业广场转角处的，是三门并列的<strong>马扎乌斯与米特里达梯斯门</strong>（Gate of Mazaeus and Mithridates），建于公元前 4/3 年。1980–1989 年间，该门以其原有古材为主得以重建。</p>
+      <p><strong>商业广场</strong>（Commercial Agora），亦称<strong>四方广场</strong>（Tetragonos Agora），乃城市的主市场：其露天内院每边约 111 米，含列柱在内的整个围合建筑群每边约 154 米（约 24,000 平方米）；设三门出入，列柱后方约有 100 间房间。其建造者于公元前三世纪在此规划，所坐落的正是公元前八世纪的村落与墓地之上。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f6-library-gate.webp" alt="暖光中的图书馆与马扎乌斯门">
+        <figcaption>图6 · 图书馆广场与马扎乌斯、米特里达梯斯门。</figcaption>
+      </figure>
+
+      <h3>下城：剧场、海港与体育馆</h3>
+      <p><strong>大剧场（Great Theatre）。</strong>大理石街的尽头即<strong>大剧场</strong>——《使徒行传》十九章银匠暴动所发生的那座剧场。罗马时代扩建后，其观众席直径近 150 米。</p>
+      <p><strong>海港大道（Harbour Street）。</strong>自剧场至港口的列柱大道——<strong>阿卡迪亚内</strong>（Arkadiane）——得名于皇帝阿卡狄乌斯（Arcadius，395–408 年在位），其为重建者。已发表的长度在某些记载中约为 600 米，另一些则约 500 米，车道宽约 11 米。</p>
+      <p><strong>港口。</strong>通常认为自码头通入三座城门，年代属公元一世纪末或二世纪初——但此说仅依据单一已发表的文献。港池本身早已淤塞，今为一小片沼泽湖。</p>
+      <p><strong>浴场与体育馆。</strong>在以弗所现存的所有罗马浴场中，<strong>海港浴场</strong>最大，其工程很可能始于图密善时期。其旁为<strong>维鲁拉努斯大厅</strong>（Halls of Verulanus）——一处约 200 × 240 米的列柱围合的运动场地。<strong>剧场体育馆</strong>位于海港大道旁、近剧场处，仅部分发掘。<strong>维迪乌斯体育馆</strong>（Vedius Gymnasium）是城内四大浴场—体育馆之一，占地近 13,000 平方米，于公元 147–149 年启用。</p>
+      <p><strong>体育场（Stadium）。</strong>帕纳伊尔山下为体育场，于尼禄时期重建。罗马时代晚期，其东端圆头部分被墙垣隔出，改为角斗士与野兽搏斗的竞技场。</p>
+      <p><strong>圣母教堂（Church of Mary）。</strong>在"神圣以弗所"的诸多纪念建筑中，此教堂被嵌入奥林匹翁（Olympieion）南侧长厅——即临海的宙斯·奥林匹奥斯与哈德良圣所——该厅长约 263 × 30 米。传统将其指为 431 年以弗所公会议的会址，但此说与教堂本身的年代皆仍在争论之中。</p>
+      <p><strong>"圣保罗监狱"。</strong>旧港旁一座小山上的希腊化城墙塔楼，便得此名。此为民间传说：《使徒行传》与考古学皆未将保罗在以弗所的时日与此建筑相联系。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f7-harbour-from-theatre.webp" alt="自剧场望向海港的笔直大道">
+        <figcaption>图7 · 海港大道自剧场笔直延伸至旧港，两侧为有顶列柱。</figcaption>
+      </figure>
+
+      <h3>《圣经》中的以弗所地图</h3>
+      <p>以弗所是《启示录》中致亚细亚七教会之首，亦是保罗停留最久的城市；他离开后，将其长老召至米利都（Miletus）作临别之言，而未再返回此城。与《圣经》及早期基督教传统相联系的地点遍布遗址内外。并非所有皆能在地面指认，部分名称仅为传说。</p>
+
+      <table>
+        <thead>
+          <tr><th>地点</th><th>《圣经》或传统</th><th>位置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>大剧场</td><td>《使徒行传》十九章银匠暴动</td><td>下城，大理石街尽头</td></tr>
+          <tr><td>推喇奴学房（Hall of Tyrannus）</td><td>保罗在此讲学两年</td><td>从未被可靠辨识</td></tr>
+          <tr><td>圣母教堂</td><td>431 年公会议的传统会址</td><td>旧港旁</td></tr>
+          <tr><td>"圣保罗监狱"</td><td>民间传说；《使徒行传》未载此处监禁</td><td>港口附近小山上的城墙塔楼</td></tr>
+          <tr><td>圣保罗洞穴（Grotto of St Paul）</td><td>以保罗为名的崖壁教堂，自古典晚期沿用至十九世纪</td><td>布于尔布于尔山，城南；须特许可</td></tr>
+          <tr><td>圣约翰圣殿（Basilica of St John）</td><td>传统所称使徒约翰之墓</td><td>阿亚索鲁克山，塞尔丘克</td></tr>
+          <tr><td>圣母玛利亚故居</td><td>一位十九世纪修女异象所指认的玛利亚故居</td><td>遗址以南约 5 公里，海拔 380 米</td></tr>
+        </tbody>
+      </table>
+
+      <figure class="imgbox">
+        <img src="city-map/f8-biblical-map.webp" alt="圣经以弗所地图">
+        <figcaption>图8 · 《圣经》中的以弗所：可在地图上定位的四处地点。圣保罗洞穴与"圣保罗监狱"未予标注，因二者未见于开放地图数据。</figcaption>
+      </figure>
+
+      <h3>城墙之外</h3>
+      <p>吸引人们前往"以弗所地区"的若干地点位于古城之外，有的步行可达，有的尚需车程。</p>
+      <p><strong>七眠者洞穴（Cave of the Seven Sleepers）。</strong>与该传说相关的古典晚期墓地与崖壁教堂，位于帕纳伊尔山东坡。以弗所并非唯一主张者：约旦、土耳其的塔尔苏斯（Tarsus）与阿夫辛（Afşin）等地皆讲述同一故事。此处无售票处；据指南资料，栅栏门常锁。</p>
+      <p><strong>角斗士墓地（Gladiator cemetery）。</strong>1993 年发现，位于体育场以东约 300 米、帕纳伊尔山北麓。</p>
+      <p><strong>圣保罗洞穴。</strong>这座小型崖壁教堂位于布于尔布于尔山北坡、城南。普通访客不得入内；参观须事先取得塞尔丘克博物馆管理局的许可。</p>
+      <p><strong>阿耳忒弥斯神庙与阿亚索鲁克。</strong><strong>阿耳忒弥斯神庙</strong>（Artemision）位于利西马科斯城墙之外，靠近以弗所人已弃置的旧聚落；有一条道路将神庙与城市相连。约公元 104 年，罗马捐助者 C. Vibius Salutaris 资助了一支金银神像巡行队伍：自阿耳忒弥斯神庙出发，经马格涅西亚门入城，至大剧场，再经科雷西安门（Coressian Gate）返回。今日，神庙遗址上仅立有一根用残件重立的柱子。塞尔丘克上方的阿亚索鲁克山顶，拜占庭堡垒之旁，坐落着查士丁尼所建的<strong>圣约翰圣殿</strong>，始建于 530 年代，建在传统所指使徒之墓上。山脚下，<strong>伊萨贝伊清真寺</strong>（İsa Bey Mosque）建于 1375 年。</p>
+      <p><strong>圣母玛利亚故居。</strong>坐落于高山坡上，海拔约 380 米，距遗址以南约 5 公里。由公路计，距上门 5 公里，距下门 11 公里。</p>
+      <p><strong>丘库里丘遗址（Çukuriçi Höyük）。</strong>这座史前土丘本身即为世界遗产的一个组成部分。新石器时代时，它距海岸约 1.5 公里，临一泻湖。</p>
+      <p><strong>贝莱维陵墓（Belevi Mausoleum）。</strong>早期希腊化时代的墓葬，其规模在安纳托利亚仅次於哈利卡纳苏斯（Halicarnassus）的陵墓，位于以弗所东北 14 公里。</p>
+      <p><strong>希尔仁杰（Şirince）。</strong>这座山村民居距塞尔丘克以东约 8 公里。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f9-ayasuluk-castle.webp" alt="阿亚索鲁克山顶拜占庭—塞尔柱堡垒">
+        <figcaption>图9 · 阿亚索鲁克的拜占庭与塞尔柱堡垒，冠于为此聚落命名的山丘之上。</figcaption>
+      </figure>
+
+      <h3>自各门出发的距离</h3>
+      <p>此处所有距离皆按公路网所计、到达指定之门；塞尔丘克火车站那段步行除外。行车时间假定道路空旷，故应读作"最短时间"，长程尤然。</p>
+
+      <table>
+        <thead>
+          <tr><th>起点</th><th>终点</th><th>距离</th><th>时间</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>库沙达瑟游轮港（Kuşadası）</td><td>下门</td><td>约 19 公里</td><td>20–25 分钟</td></tr>
+          <tr><td>库沙达瑟游轮港</td><td>上门</td><td>约 23 公里</td><td>—</td></tr>
+          <tr><td>塞尔丘克火车站</td><td>下门</td><td>步行 3.5 公里 / 公路 3.8 公里</td><td>步行 45–50 分钟</td></tr>
+          <tr><td>伊兹密尔阿德纳·曼德雷斯机场</td><td>下门</td><td>约 62 公里</td><td>约 1 小时</td></tr>
+          <tr><td>上门</td><td>圣母玛利亚故居</td><td>约 5 公里</td><td>—</td></tr>
+          <tr><td>下门</td><td>圣母玛利亚故居</td><td>约 11 公里</td><td>—</td></tr>
+          <tr><td>下门</td><td>希尔仁杰（Şirince）</td><td>10 公里</td><td>约 15 分钟</td></tr>
+          <tr><td>下门</td><td>普里埃内（Priene）</td><td>60 公里</td><td>—</td></tr>
+          <tr><td>下门</td><td>迪迪姆（Didim）</td><td>95 公里</td><td>约 1.5 小时</td></tr>
+          <tr><td>下门</td><td>博德鲁姆（Bodrum）</td><td>173 公里</td><td>约 2.5 小时</td></tr>
+          <tr><td>下门</td><td>棉花堡（Pamukkale）</td><td>199 公里</td><td>自 2 小时 10 分钟起</td></tr>
+        </tbody>
+      </table>
+
+      <h3>海曾在何处？</h3>
+      <p><strong>小迈安德罗斯河</strong>（Küçük Menderes，古典时代称 Cayster / 卡斯特河）的三角洲已向西推进约七千年，以弗所的港口如今已是一片远在内陆的沼泽。</p>
+      <p>这一退却决定了地图的形貌。当利西马科斯迁城时，靠近阿耳忒弥斯神庙的旧港已为泥沙所塞，而皮翁山与普雷翁山下方的海湾仍为船只提供深水锚地。罗马工程师后来疏浚了城下的港池；随着陆地继续生长，他们又向西开凿了一条长运河以连通开阔水域。自港池起算，该运河约 4 公里长；拜占庭时期，又续凿一条约 3 公里长的水道，使运河延伸至今日海岸线。</p>
+      <p>因此，自遗址至海岸的任何单一里程取决于所选的测点。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f10-valley-from-upper.webp" alt="自上城俯瞰下方山谷">
+        <figcaption>图10 · 上城下方的山谷。</figcaption>
+      </figure>
+
+      <h3>城市平面图</h3>
+      <div class="user-map imgbox">
+        <img src="city-map/city-map02.jpg" alt="以弗所城市平面图">
+        <div class="caption">以弗所古城平面图</div>
+      </div>
+
+      <h3>名词释义</h3>
+      <div class="glossary">
+
+        <h4>利西马科斯（Lysimachus）</h4>
+        <p>亚历山大的继业者之一。公元前三世纪初，他将以弗所自阿耳忒弥斯神庙旁的平原迁至帕纳伊尔山与布于尔布于尔山之间的新城——即今日游人所行之城——并以其妻子之名改城为"阿尔西诺伊亚"（Arsinoeia）。公元前 281 年，他在库佩迪翁（Corupedium）之战中阵亡。</p>
+
+        <h4>帕纳伊尔山（Panayırdağ）</h4>
+        <p>环绕古城的两座山丘之一，古典作家称之为皮翁山（Mount Pion）。利西马科斯即在它与布于尔布于尔山之间的山谷中规划新以弗所。体育场立于其山麓，七眠者洞穴在其东坡。</p>
+
+        <h4>布于尔布于尔山（Bülbüldağ）</h4>
+        <p>古城上方的另一座山丘，古典时代称普雷翁山（Preon）或"糙岩"（Lepre Akte），二者中较高，据 Elliger 的数据约 358 米。利西马科斯的城墙沿其山脊延伸逾 4 公里，露台房屋则在其下方、库里特斯街上方的低坡上。</p>
+
+        <h4>丘库里丘遗址（Çukuriçi Höyük）</h4>
+        <p>一座约 1.5 公顷的史前聚落土丘，本身即为世界遗产的一个组成部分。新石器时代农人居住于此之时，海岸仅在一两公里之外；长期间隔之后，该丘重新被占据，随后约于公元前 2750 年彻底废弃。Barbara Horejs 自 2007 年起发掘。</p>
+
+        <h4>新科罗斯（neokoros）</h4>
+        <p>"神庙监护人"：当一座城市被指定为皇帝崇拜神庙的官方看守者时所获头衔。以弗所于公元 89/90 年随塞巴斯托伊神庙首获此衔；哈德良时期两度获衔；211 年起三度；埃拉伽巴路斯时期一度达四度。</p>
+
+        <h4>安德罗克洛斯（Androclus）</h4>
+        <p>以弗所所自命的建城者：雅典国王科德鲁斯（Codrus）之子，希腊传统中率领伊奥尼亚殖民者抵达此地者。一则神谕许诺：一尾鱼与一头野猪将向他指示建城之所，城市便建于他杀野猪之处。至斯特拉波时代，其后裔仍被尊为君王。</p>
+
+        <h4>贝莱维陵墓（Belevi Mausoleum）</h4>
+        <p>以弗所东北 14 公里的早期希腊化墓葬：方形基座每边约 29.65 米，曾以科林斯柱廊为顶，为安纳托利亚第二大陵墓，仅次於哈利卡纳苏斯陵墓。其雕塑分藏于塞尔丘克与伊兹密尔博物馆。</p>
+
+        <h4>小迈安德罗斯河（Küçük Menderes）</h4>
+        <p>以弗所所在的下谷河流；希腊人称之为卡斯特罗斯河（Kaystros）。其水文造就并摧毁了城市的港口：古风与希腊化时代，海面上升淹没码头；自罗马时期起，三角洲向西推进，使每一处新港池相继搁浅。</p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 以弗所的历史 ── -->
+  <section id="page-history" class="page">
+    <h2>以弗所的历史
+      <span class="gr">Ιστορια Εφεσου · History of Ephesus</span>
+    </h2>
+    <div class="map-wrap">
+
+      <p class="lede">以弗所的历史，与其说是<strong>一座城市</strong>的历史，不如说是<strong>一片土地</strong>的历史。人们最早于<strong>新石器时代</strong>在此定居，立居于一座临近史前海岸的土丘之上。此后数千年间，聚落多次迁徙——始终追随着那以两种截然不同方式作对的海岸线：先是<strong>上升的海面</strong>淹没了早期港口工事，自罗马时代起，则是<strong>西推的三角洲</strong>将岸线不断向海推移。游人所见的废墟，属于<strong>利西马科斯</strong>于公元前三世纪初所建的那座城；罗马人无论其正式头衔如何，皆将其作为亚细亚行省的运作中心。当那座城褪色后，生命在<strong>阿亚索鲁克山</strong>上延续——即今日塞尔丘克镇所在之处。</p>
+
+      <h3>贯串诸时代</h3>
+      <p>下表勾勒出大致轮廓，下文各节逐一展开。</p>
+      <table>
+        <thead>
+          <tr><th>时期</th><th>年代</th><th>人们居处</th><th>转折</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>史前</td><td>约公元前 6700–2750 年</td><td>丘库里丘土丘</td><td>来自米洛斯岛的黑曜石；约 50 座冶金炉</td></tr>
+          <tr><td>青铜时代晚期</td><td>公元前十四世纪末</td><td>阿亚索鲁克山，可能即阿帕沙</td><td>穆尔西里二世攻陷阿帕沙</td></tr>
+          <tr><td>伊奥尼亚与古风</td><td>公元前十一世纪 – 547/546 年</td><td>雅典娜神庙与科雷索斯山坡一带，后下迁至阿耳忒弥斯神庙旁</td><td>约公元前 560 年克罗伊索斯将城邦纳入吕底亚贡赋</td></tr>
+          <tr><td>波斯与古典</td><td>公元前 547/546 – 334 年</td><td>阿耳忒弥斯神庙周围</td><td>公元前 356 年神庙焚毁</td></tr>
+          <tr><td>希腊化</td><td>公元前 334 – 133 年</td><td>帕纳伊尔山与布于尔布于尔山之间的新城</td><td>利西马科斯迁城</td></tr>
+          <tr><td>罗马</td><td>公元前 133 年 – 公元三世纪</td><td>同一址</td><td>加利恩努斯时期的地震与劫掠</td></tr>
+          <tr><td>古典晚期与拜占庭</td><td>四至十三世纪</td><td>下城，后日益转向阿亚索鲁克</td><td>431、449 年两次公会议；1090 年塞尔柱人占领</td></tr>
+          <tr><td>土耳其</td><td>1304 年起</td><td>阿亚索鲁克</td><td>艾登侯国首都；1425 年起永久归奥斯曼</td></tr>
+        </tbody>
+      </table>
+
+      <h3>希腊人之前：丘库里丘与阿帕沙</h3>
+      <p>以弗所地区最古老的聚落是<strong>丘库里丘土丘</strong>（Çukuriçi Höyük），一座位于后来的城市附近的低丘。最早的村民于<strong>新石器时代</strong>（约公元前 6700–5900 年）在此生活；此后该丘空悬逾 2,500 年，于<strong>铜石并用时代晚期</strong>（约公元前 3300–3000 年）重新有人居住，最终于<strong>早期青铜时代第一阶段末</strong>（约公元前 2750 年）被彻底废弃。彼时海岸仅在约 1.5 公里外，定居者可直接通往爱琴海。</p>
+      <p>他们如何利用这一通道，在出土物中可见分晓。<strong>黑曜石</strong>自海上由米洛斯岛运入；<strong>早期青铜时代</strong>的地层中保存了约 50 座冶金炉，为早期红铜与砷铜冶炼的证据。塞尔丘克博物馆于 1990 年代末首次发掘；自 2006 至 2014 年，Barbara Horejs 获奥地利考古研究所许可，主持了系统研究。</p>
+      <p>至<strong>青铜时代晚期</strong>，注意力已转向<strong>阿亚索鲁克山</strong>。多数学者将其等同于<strong>阿帕沙</strong>（Apaša）——赫梯文献所载阿尔扎瓦王国的都城；但此说仅凭相近的名称与迈锡尼出土物，而非铭文。赫梯国王<strong>穆尔西里二世</strong>的年代记载：在位第三年，他进入阿帕沙——阿尔扎瓦国王乌哈齐提之城；后者逃走而非迎战；按通常年代，此事在公元前十四世纪末。</p>
+
+      <figure class="imgbox">
+        <img src="history/h1-cukurici.webp" alt="丘库里丘发掘探方航拍">
+        <figcaption>图1 · 丘库里丘土丘：2014 年 8 月拍摄的发掘探方。</figcaption>
+      </figure>
+
+      <h3>安德罗克洛斯、野猪与伊奥尼亚之城</h3>
+      <p>希腊人讲述了他们自己的建城故事。<strong>安德罗克洛斯</strong>（Androclus）——雅典国王科德鲁斯之子——率领伊奥尼亚殖民者建立了以弗所，其后代在<strong>斯特拉波</strong>时代仍被尊为"王"。一则神谕许诺：一尾鱼与一头野猪将指示他建城之所。鱼自炊火中跃出，灌木着火，野猪窜出；安德罗克洛斯杀野猪之处，便是建城之所。这一场景在罗马时代仍被雕刻，见于所谓<strong>哈德良神庙</strong>的浮雕带上。</p>
+      <p>据斯特拉波，安德罗克洛斯将卡里亚人与莱勒格斯人逐出之前，他们占据此地；其后安德罗克洛斯将族人安顿于<strong>雅典娜神庙</strong>（Athenaion）、<strong>许佩莱奥斯泉</strong>（Hypelaios）与<strong>科雷索斯山坡</strong>（Koressos）周围。另一传统说：此城曾以一位夺城的亚马逊人之名而称<strong>士麦那</strong>（Smyrna）。古代作家也将<strong>阿耳忒弥斯崇拜</strong>在以弗所的建立归于亚马逊人，但<strong>保萨尼阿斯</strong>不同意：在他看来圣所更早，亚马逊人只是作为祈援者来到此处。</p>
+      <p>考古学则较寡淡而更有用。<strong>伊奥尼亚聚落</strong>传统上定于公元前十一或十世纪，同期陶器出土于日后阿耳忒弥斯神庙所在低丘的台地中。但这些人所居的聚落本身尚未被发现。Winfried Elliger 因以弗所无可比物而不得不参照旧士麦那；Peter Scherrer 指出：遗址临海一侧的陶器仅始于公元前八世纪中叶。希腊人最初的几百年间，<strong>圣所</strong>比<strong>城镇</strong>证据远为充分。</p>
+
+      <figure class="imgbox">
+        <img src="history/h2-artemis-statue.webp" alt="以弗所阿耳忒弥斯神像">
+        <figcaption>图2 · 以弗所博物馆中的阿耳忒弥斯像。</figcaption>
+      </figure>
+
+      <h3>吕底亚人、波斯人与古风神庙</h3>
+      <p>公元前七世纪中叶，<strong>辛梅里安人</strong>劫掠以弗所与阿耳忒弥斯圣所。下一次威胁来自<strong>吕底亚</strong>。当<strong>克罗伊索斯</strong>围城时，以弗所人将一根绳索自神庙牵至七斯塔德（略逾一公里）外的城墙，以此将城奉献给阿耳忒弥斯。后来的事被多种版本讲述：<strong>希罗多德</strong>的记载最详——克罗伊索斯攻打的第一批希腊人即以弗所人，战役末了亚细亚希腊人皆向其纳贡；Elliger 读作"此城在贡赋下得以保全"，其不受欢迎的统治者品达罗斯被送走；Guy MacLean Rogers 则说品达罗斯被彻底驱逐；Christine Thomas 笔下克罗伊索斯索性饶恕了此城。无古代作家给出年份，通常所说的"约公元前 560 年"取自克罗伊索斯登基之年。他确实出资奉献了那座大新神庙的若干柱身，刻有其献辞的鼓石今日尚存。</p>
+      <p>那座神庙是使阿耳忒弥斯神庙闻名于世的两座中的第一座。古代传统说它历时 120 年建成，全亚细亚共襄其役。克罗伊索斯在位期间也推动了城镇迁移：斯特拉波说以弗所人此前居于山坡，此后下迁至阿耳忒弥斯神庙周围，并一直住到亚历山大时代。</p>
+      <p>这一迁移的原因，旧说归于吕底亚政治；海岸则被认为只在一件事上影响以弗所——即"退却"——以卡斯特罗斯河三角洲向海推进的方式七千年间持续不断。Peter Scherrer 依据 John Kraft 等人的地质考古学，将两个原本被混为一谈的过程分开：古风与希腊化时代，海正在<strong>上升</strong>而非退却，淹没了码头与防波堤，并使排水渠回水；淤积圣所的溪流来自南面的山丘，而非大河；仅自罗马时期起，三角洲才开始了游人今日所见的西进。按 Scherrer 的读法，克罗伊索斯的"聚集"既是政治的，也是实际的——海湾四周分散的港口已停止运作——圣所旁的一城意味着仍在运作的一个港口；国王对阿耳忒弥斯的馈赠，则为希腊人、吕底亚人、卡里亚人的融合人口提供了共同的寄托。四方广场的发掘报告自同一角度提出谨慎：旧遗址若干处此后仍有墓葬。无论克罗伊索斯做了什么，皆不及"synoikismos"（"聚族而居"）一词所暗示的那般齐整。</p>
+      <p>波斯的<strong>居鲁士</strong>击败克罗伊索斯后，波斯将领<strong>哈帕古斯</strong>将以弗所纳入波斯统治。希罗多德记居鲁士一句关于希腊人的名言，流传至今：他从不畏惧那些在城中央留有一处"以伪誓相互欺骗"之地的人——波斯人根本没有市场。公元前 498 年，<strong>伊奥尼亚起义</strong>期间，叛军自以弗所内陆进军焚毁萨迪斯，后在城附近被波斯人击败。</p>
+      <p>这也是<strong>赫拉克利特</strong>的以弗所——那位以流变与逻各斯著称的哲学家，活跃于约公元前 500 年。他出身旧王族，将荣誉王位移交其兄，并将其唯一的著作藏于阿耳忒弥斯神庙。该书仅余残篇。其中一篇直指其同胞：以弗所的成年人最好自缢，将城留给少年——因为他们驱逐了赫尔摩多罗斯，那人是他们中间最优秀的。其哲学同出一声：我们身上同一物，既是生又是死，既是醒又是睡，既是少又是老；每一种都已转化为它者。Elliger 拈出赫拉克利特为那一张力所寻的意象：弓或里拉琴般的反向拉紧之联结。</p>
+
+      <figure class="imgbox">
+        <img src="history/h3-artemision-site.webp" alt="阿耳忒弥斯神庙遗址的复立柱">
+        <figcaption>图3 · 阿耳忒弥斯神庙遗址，复立柱倒映于被水淹没的地基中。</figcaption>
+      </figure>
+
+      <h3>古典以弗所与公元前 356 年的大火</h3>
+      <p>公元前 479 年波斯战败后，以弗所加入雅典领导的<strong>提洛同盟</strong>。伯罗奔尼撒战争末了，公元前 407 年，斯巴达海军大将<strong>吕山德</strong>以此为舰队基地，将其船只自 70 艘扩至 90 艘；公元前 406 年，他在附近的诺提翁击败雅典人。</p>
+      <p>公元前 356 年，<strong>阿耳忒弥斯神庙</strong>焚毁。纵火者名为<strong>赫洛斯特拉图斯</strong>——为求被记住；后世传统将火灾定于亚历山大诞生之夜。以弗所人禁其名，他之所以能存活下来，仅因史学家泰奥彭波斯执意记下了他。一些现代学者怀疑他单独行动或其行动本身：一种说法是，神庙官员明知地基下沉，乐得见此建筑离去。常被引用的火之具体日期——7 月 21 日——是由亚历山大的故事作的现代重构，不应视为记录。</p>
+      <p>亚历山大于公元前 334 年在格拉尼库斯河获胜后，从波斯人手中夺取以弗所。他提出资助重建神庙，条件是将其名题于其上。以弗所人谢绝；其中一人答曰：神向神奉献，并不相宜。他们自行筹款——以妇女的首饰、私人馈赠与旧神庙柱身的出售。亚历山大确实扩大了神庙的庇护范围至一斯塔德的界线；后继的统治者们将其延展，奥古斯都则最终将其削回——因为它庇护了罪犯。</p>
+
+      <figure class="imgbox">
+        <img src="history/h4-artemision-drum.webp" alt="阿耳忒弥斯神庙的雕刻鼓石">
+        <figcaption>图4 · 阿耳忒弥斯神庙的一枚雕刻鼓石，今藏大英博物馆。</figcaption>
+      </figure>
+
+      <h3>利西马科斯迁城</h3>
+      <p>亚历山大的继业者之一<strong>利西马科斯</strong>迈出了决定游人今日所见一切的一步：将城邦自阿耳忒弥斯神庙迁走，在帕纳伊尔山与布于尔布于尔山两峰之间的谷底新墙内重建。其日期不如多数书籍所暗示的那般稳固：利西马科斯于公元前 301/300 年首次夺取以弗所，但稳固控制仅自公元前 287 年直至他公元前 281 年阵亡；最稳妥的说法是，他于公元前三世纪初（常被定为约公元前 290 年）重建了此城。</p>
+      <p>他以妻子<strong>阿尔西诺伊二世</strong>之名改城为"阿尔西诺伊亚"，但此名未久——他于公元前 281 年在库佩迪翁战死后，城又复称以弗所。据斯特拉波，民众不愿迁徙，故利西马科斯等待一场暴雨，塞住排水渠，让旧城泛滥，直至居民乐得离去。此说对他不友好；它也并非通常所被当作的对立解释。Scherrer 沿 Dieter Knibbe 之论：排水渠确曾回水，因升海已阻塞了其出口——一个真实而不光彩的问题，后来被记忆为国王的诡计。Kraft 等人自三角洲沉积物得出同一结论，并驳斥另一常见动机——"为新名而虚荣"。阿耳忒弥斯神庙旁的港口正在淤塞，而两峰之间的海湾仍提供深水良锚。</p>
+      <p>保萨尼阿斯说，利西马科斯摧毁了附近的勒贝多斯与科洛丰，并将其人民迁入新以弗所；这句话从此被人重复。它不能直读：两城此后依然存在——利西马科斯的部将数年后仍为科洛丰保障；勒贝多斯人在以弗所作为公民团体中的一个具名分支出现，而非难民。强制迁民可信；两城被铲平则不然。</p>
+      <p>新城建得经久耐用。城墙沿布于尔布于尔山脊蜿蜒，自端至端逾 4 公里、宽 2 公里；街道以规整格网排布。Elliger 数出该城墙线上有四十余座方形塔楼，每座突出约六米，配有箭孔、阶梯与巡逻道；并设有十五处出击口。</p>
+      <p>这一重建所及，超越了城墙。Rogers 论：利西马科斯将阿耳忒弥斯秘仪的庆典，自圣所祭司的独占，大体移入城市之手——洪水故事相当掩盖了此点。数百年后所刻的<strong>元老会</strong>（Gerousia）法令，仍记他在建城时整顿秘仪、献祭与元老会自身的议事。他留下的是何种政体，则不甚明了；Rogers 自己也改了主意：1991 年他描述为由元老会与"受邀者"（epikletoi）执掌的寡头政体；至 2012 年他结论：阿尔西诺伊亚既非民主亦非寡头，而是一人之治。</p>
+      <p>不过，归于利西马科斯的并非全出于他。<strong>大剧场</strong>常被说成他的作品，据发掘者的最终出版物，其始建在他之后数代——公元前二世纪；Stefan Karwiese 主张更晚至约公元前 100 年；其舞台建筑角上那座约公元前 280 年的小泉屋，是遗址上的附属结构，而非观众席本身。<strong>马格涅西亚门</strong>亦属约公元前 100 年，而非他的城墙。</p>
+
+      <figure class="imgbox">
+        <img src="history/h5-magnesian-gate.webp" alt="自马格涅西亚门通向国家广场的古道">
+        <figcaption>图5 · 自马格涅西亚门通向国家广场的道路。档案照片（2011）。</figcaption>
+      </figure>
+
+      <h3>列国之间：塞琉古、托勒密与帕加马</h3>
+      <p>利西马科斯之后，此城在<strong>塞琉古</strong>诸王与埃及<strong>托勒密</strong>之间易手；至公元前 196 年，它再入塞琉古之手，<strong>安条克三世</strong>以之为基地。据李维所述，正是在以弗所，公元前 195 年<strong>汉尼拔</strong>追上了这位国王——一个自迦太基与罗马逃出的亡命者，发现安条克对与罗马作战仍举棋不定，便大力促成了他的决断。约公元前 190 年，李维形容其港口"如一条河"——长、窄、多浅滩——罗马人当时考虑以沉船封堵航道，将安条克的舰队困在其中。</p>
+      <p>罗马击败安条克后，<strong>阿帕米亚和约</strong>（公元前 188 年）将以弗所交予帕加马的<strong>阿塔罗斯王朝</strong>。其中之一<strong>阿塔罗斯二世</strong>使淤积雪上加霜：斯特拉波说，其工程师以一道长堤收窄宽阔的港口，原指望航道加深；反之，这道堤拦住了河流的淤泥，整个港口更浅。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f3-harbour-street.webp" alt="列柱夹道的海港大道">
+        <figcaption>图6 · 海港大道，后世朝向古港的纪念性引道。</figcaption>
+      </figure>
+
+      <h3>罗马治下的亚细亚之城</h3>
+      <p><strong>阿塔罗斯三世</strong>于公元前 133 年去世，将其王国遗赠罗马。参考书通常将亚细亚行省的成立定于公元前 129 年——即阿里斯托尼库斯起义被镇压的次年；本页亦沿用此说。但两位专家主张 126 年：Steven Friesen 说亚细亚正式于是年成为行省；Guy MacLean Rogers 则说 M'. Aquillius 至迟于是年完成了行省的组织，将其划分为司法巡回区，以弗所为最初的裁判中心之一。这两个日期比它们看起来更为接近，因为处理行省事务的委员会横跨两年；最诚实的说法是：亚细亚于公元前 129 年之后成立，于 126 年之前组织完毕。</p>
+      <p>以弗所并非那场起义的旁观者。Rogers 记：以弗所人在库梅附近的一场海战中击败了阿里斯托尼库斯的舰队——故在这场诞生了行省的战争中，此城站在罗马一边。</p>
+      <p>以弗所成为<strong>罗马总督的驻地</strong>。它是否正式取代帕加马而成为首都，则有争议：Winfried Elliger 说在奥古斯都时期取代了帕加马；Fredrick Long 将这一变化定于公元前 29 年。困难在于，行省并无现代意义上的"首都"：总督巡行于各司法城镇之间；而法律所要求的（如乌尔比安所记、Rogers 所注），是他必须在以弗所登陆。此城自身的铭文称其为"亚细亚第一最大都会"——这是一种 civic 荣誉，而非行政等级。最公允的描述是：总督驻地，也就是事实上的首都。</p>
+      <p>罗马统治起初并不受欢迎。公元前 88 年，以弗所欢迎<strong>本都的米特拉达梯六世</strong>，推倒罗马雕像。在被称为<strong>亚细亚维瑟</strong>（Asiatic Vespers）的那场屠杀中，亚细亚诸城奉其令杀死了罗马与意大利居民；阿庇安说，以弗所人将逃亡者自阿耳忒弥斯神庙的神像旁拖走。古代作家将死亡人数记为 8 万至 15 万不等——现代历史学家认为被夸大。至公元前 86 年，此城已转而反对米特拉达梯，苏拉获胜后归回罗马治下。</p>
+      <p>共和晚期带来了其最著名的访客。<strong>阿尔西诺伊四世</strong>——克利奥帕特拉之妹——于公元前 41 年被马克·安东尼下令处死；约瑟夫说杀于以弗所的阿耳忒弥斯神庙（她曾避难于此处），阿庇安则说在米利都。是年安东尼入城时，以弗所以<strong>狄奥尼索斯</strong>之礼迎接他——妇女扮酒神女祭司，男子与少年扮萨提罗斯。公元前 33/32 年，他与克利奥帕特拉在此过冬，集结舰队；普鲁塔克说，有 800 艘战船与运输船聚集于以弗所。</p>
+      <p>屋大维——即未来的奥古斯都——于公元前 29 年允许居于亚细亚的罗马人在以弗所建立一座<strong>罗马女神与神化尤利乌斯·恺撒圣所</strong>。斯特拉波——在奥古斯都或提比略治下写作——称以弗所为<strong>陶鲁斯山脉以西亚细亚最大的贸易中心</strong>，且日益繁盛。</p>
+
+      <figure class="imgbox">
+        <img src="history/h6-commercial-agora.webp" alt="俯瞰商业广场">
+        <figcaption>图7 · 商业广场：城市贸易的幸存布景。档案照片（1992）。</figcaption>
+      </figure>
+
+      <h3>帝国鼎盛</h3>
+      <p>公元后头两个世纪是此城最辉煌的时期。公元 17 年及稍后，亚细亚屡遭地震；公元 30 年，以弗所列名于普特奥利纪念碑上为提比略援助致谢的诸城之一——虽然塔西佗的公元 17 年十二城名单中并未包含它。<strong>哈德良</strong>于公元 124 年莅临，很可能于 128/129 年再度到访，并被尊为建城者。在他治下，以弗所成为"<strong>二度新科罗斯</strong>"——即两度担任皇帝崇拜神庙的官方看守；自公元 211 年起为"三度"；埃拉伽巴路斯时期一度为"四度"——这是罗马东方的纪录。</p>
+      <p>通常将其统治说成该城罗马命运的顶峰。Alice Landskron 则读得较冷：关系仍紧张，帕加马与士麦那吸引了皇帝更多的注意与金钱；真正的建筑热潮属于<strong>安东尼·庇护</strong>时期。证据双向拉扯：约 129 年哈德良允许以弗所自埃及购粮；该城致其致谢的信函也提到海港的疏浚与卡斯特罗斯河的改道。</p>
+      <p>今日古城中所立的大部分，皆建于这些年。<strong>塞尔苏斯图书馆</strong>纪念的是提比略·尤利乌斯·塞尔苏斯·波莱梅亚努斯——公元 92 年的执政官——他即葬于其下。<strong>2 号露台房屋</strong>——沿库里特斯街上方坡地拾级而上的露台房屋群——占地约 4,000 平方米。<strong>维迪乌斯体育馆</strong>是一座近 13,000 平方米的浴场—体育馆，于公元 147–149 年间启用。</p>
+      <p>那个世纪最糟的一年是公元 166/67 年。两支出征路奇乌斯·维鲁斯对帕提亚战争的军团，将瘟疫（很可能是天花）带回以弗所与小亚细亚西部的其他城市；战争本身于 165 年秋抵达塞琉西亚时即中断。祈祷并非此城所寻的唯一答案：一则铭文褒赞智者提图斯·弗拉维乌斯·达米亚努斯，因为罗马军队驻扎以弗所的 13 个月中，他一直为其供应小麦。</p>
+      <p>港口持续需要劳作：尼禄治下，总督 Barea Soranus 试图疏浚；约公元 100 年，捐助者出资扩建；二世纪中叶，一位总督禁止向港渠倾倒；三世纪更有进一步工程。随三角洲西进，罗马人自港池向西凿了一条长运河以连通开阔水域。</p>
+      <p><strong>基督教以弗所</strong>亦在同一时期起步。《使徒行传》说，保罗先在犹太会堂讲学三个月，后在<strong>推喇奴学房</strong>每日讲学两年；他在这座城中写下了《哥林多前书》。《使徒行传》又说，银匠底米丢——以制造阿耳忒弥斯神龛闻名——煽动了一场反对保罗传道的暴动，终结于大剧场。</p>
+
+      <figure class="imgbox">
+        <img src="history/h7-library-front.webp" alt="塞尔苏斯图书馆完整立面">
+        <figcaption>图8 · 塞尔苏斯图书馆，右侧为马扎乌斯与米特里达梯斯门。</figcaption>
+      </figure>
+
+      <h3>罗马时代的以弗所有多少人？</h3>
+      <p>各家估计相去甚远：最高为最低的六倍有余。旧文献中反复出现的传统数字约为 20 万至 25 万——但没有来自发掘的统计支持它。历史学家 T. R. S. Broughton 提出至多 22.5 万；Jerome Murphy-O'Connor 按密度推算得 13.8 万至 17.25 万。J. W. Hanson 基于密度的估计远低于此——3.36 万至 5.6 万；Hanson、Ortman 与 Lobo 2017 年的人口学模型则给出约 7.16 万。</p>
+      <p>大数字是如何造出来的，至少有一例已被记录。Rick Strelan 记：Bagnall 与 Warden 追溯了一个熟悉的以弗所数字——"4 万男性公民受一人 Baranos 宴请"——源自更早一位学者对铭文的误读：石上的数字其实是 1,040。</p>
+      <p>最公允的总结是：近代密度模型给出约 3.4 万至 7.2 万；传统估计则为 20 万至 25 万。流行的"以弗所是帝国第四大城市"之说，是现代的陈词；历史学家 Walter Scheidel 将其列为公元二世纪希腊—罗马世界五大城市之一——与罗马、亚历山大、安条克、迦太基并列。</p>
+
+      <figure class="imgbox">
+        <img src="history/h8-terrace-room.webp" alt="露台房屋中的一间房">
+        <figcaption>图9 · 露台房屋中一间已发掘的房间。个别住宅幸存，全城人口仍是一估计数。</figcaption>
+      </figure>
+
+      <h3>地震、哥特人与帝国城市的终结</h3>
+      <p>好时光在三世纪告终。一场大地震于<strong>加利恩努斯</strong>在位期间（253–268 年）袭击以弗所；继之以来自海上的<strong>哥特人</strong>劫掠。据约尔南德斯，由 Respa、Veduc 与 Thuruar 率领的哥特人焚毁了阿耳忒弥斯神庙；现代作家将此次劫掠定于 262/263 或 267/268 年，故"在 260 年代"是证据所能允许的最近之词。发掘者将 2 号露台房屋的毁弃定于三世纪后半叶；他们如今将塞尔苏斯图书馆的毁坏归于约公元 270 年的一场地震。</p>
+      <p>是否全为一次灾难，是较新的问题。Sabine Ladstätter 发现库里特斯街沿线的毁坏与圣母教堂以南的毁坏相隔约五十年，她倾向于认为这是数起事件，而非单一的毁城之年。</p>
+      <p>露台房屋从未被重建为豪华宅邸——这常被说成以弗所的终结。这并不完全准确。L. Michael White 指出：此城挺过了东方其他城市所倒的三、四世纪之交；发掘报告描述自四世纪末起，这里又是一座繁忙的都会，其生命聚集于海港体育馆及其旁的大柱厅周围。三世纪所终结的，是一种贵族的炫耀方式，而非城市本身。阿耳忒弥斯神庙也未恢复旧观：其内殿似乎被部分修复，并一直使用到四世纪，之后废墟沦为采石场。</p>
+
+      <figure class="imgbox">
+        <img src="history/h9-library-historic.webp" alt="图书馆立面重建前的档案黑白照">
+        <figcaption>图10 · 塞尔苏斯图书馆立面重建前的档案照片。</figcaption>
+      </figure>
+
+      <h3>古典晚期的基督教以弗所</h3>
+      <p><strong>君士坦丁、君士坦提乌斯二世与阿卡狄乌斯</strong>在三世纪毁坏后重建并装饰了城市。通往港口的列柱街至今仍以"阿卡迪亚内"为名，以纪念阿卡狄乌斯（395–408 年在位）。与此同时，阿耳忒弥斯神庙约于 400 年被废弃；其大理石被运用于其他建筑——大量运往阿亚索鲁克的圣约翰教堂，更晚则运往伊萨贝伊清真寺。</p>
+      <p>以弗所主办了两次公会议——431 年与 449 年。第一次（今被定为<strong>第三次大公会议</strong>）于 431 年 6 月 22 日由亚历山大的<strong>西里尔</strong>主持开幕。它废黜了君士坦丁堡大主教<strong>聂斯脱利</strong>，并为玛利亚确立了<strong>诞神者</strong>（Theotokos）的头衔。第二次于 449 年 8 月召开，恢复了<strong>欧迪奇</strong>。教宗<strong>利奥一世</strong>斥之为"强盗会议"。<strong>卡尔西顿公会议</strong>于 451 年推翻其决议，但东方正教会仍接受它。</p>
+      <p>六世纪在同一代人中带来了瘟疫与宏构。<strong>查士丁尼瘟疫</strong>约于 542 年重创人口。约在该世纪中叶，<strong>查士丁尼</strong>将使徒约翰传统墓上的一座小破败教堂，替换为以君士坦丁堡圣使徒教堂为范本的宏伟大穹顶<strong>圣约翰圣殿</strong>。</p>
+      <p>古城市的终结通常定于 614 或 616 年，归咎于波斯战争；另一种说法是地震。今以钱币定年，较年代记远为精确。Peter Scherrer 发现：城中几乎每一处发掘地层，都终结于一个埋藏<strong>福卡斯</strong>或<strong>希拉克略初年</strong>钱币的毁坏层；同作者执笔的四方广场奥地利报告，从马格涅西亚门到市场的每一个街区都有此断裂，多在 610 与 620 年代，若干处有焚烧痕迹。起因仍属开放。较稳的是那道缩小的城墙：在剧场西门所刻的帝国欢呼铭文显示，它至迟于 609/610 年已立；其所围不及旧城的一半。</p>
+
+      <figure class="imgbox">
+        <img src="history/h10-church-mary.webp" alt="圣母教堂幸存建筑群">
+        <figcaption>图11 · 幸存的圣母教堂建筑群。档案照片（2015）。</figcaption>
+      </figure>
+
+      <h3>阿亚索鲁克：山上的拜占庭城镇</h3>
+      <p>自七世纪中叶起，阿拉伯舰队劫掠海岸；654/655 年他们袭击以弗所；781 年劫掠者掳走约 7,000 名俘虏。地震、火灾与七、八世纪的经济衰落，将此城破碎为若干较小中心；一种学术模式认为有三处——旧港旁、设防的阿亚索鲁克、以及沿海的阿奈亚。聚落漂移向阿亚索鲁克，约自七世纪起它被重新设防。</p>
+      <p>旧城并非就此被弃，而它被腾空的日期已被改写过两次。过去长期被描述为"约九或十世纪已大体废弃"——一见于通俗文献、包括本网站自身页面的发掘报告读法将其延伸至十二世纪。两者皆过头。Sabine Ladstätter 与 Paul Magdalino 的著作则认为：下城在十一世纪仍有人居住，仍吸引基督教朝圣者；圣母教堂的圣所在同一世纪被重建为圣殿。仅在十一世纪之后，出土物才告罄，留下被读作畜圈或园界的干石环——而无一物证明有人永久居于此地——虽然 Angelica Degasperi 对教堂的研究显示，其周边的墓葬一直延续至十四世纪。山上城镇得名于教堂：<strong>"圣神学家"</strong>（Hagios Theologos）在意大利人嘴中成 Altologo，在土耳其人嘴中成阿亚索鲁克（Ayasuluk）。</p>
+      <p>以弗所自七世纪起属于拜占庭的军事行省<strong>色雷斯军区</strong>（Thracesian theme）；八世纪时，它举办一场获利丰厚的年度集市。八六〇年代，保罗派教徒在 Chrysocheir 率领下袭击此城。1090 年塞尔柱土耳其人占据此地；约翰·杜卡斯所率的拜占庭军队于 1096/97 年将其夺回。<strong>第二次十字军东征</strong>的军队于 1147 年 12 月在此地附近与塞尔柱人作战。1204 年第四次十字军攻占君士坦丁堡之后，以弗所自 1206 年起归属尼西亚的拉斯卡里斯帝国，并成为学术中心。</p>
+
+      <figure class="imgbox">
+        <img src="history/h11-ayasuluk-wall.webp" alt="阿亚索鲁克城堡幸存城墙">
+        <figcaption>图12 · 塞尔丘克上方阿亚索鲁克城堡的幸存城墙。</figcaption>
+      </figure>
+
+      <h3>艾登侯国、帖木儿与奥斯曼</h3>
+      <p>1304 年 10 月 24 日，该镇向萨沙贝伊麾下的土耳其军队投降；萨沙贝伊与<strong>艾登侯国</strong>（Aydınid）结盟，其基督教人口大部分被驱逐、杀戮或奴役。在艾登侯国统治下，阿亚索鲁克成为首都与重要贸易港，与威尼斯、热那亚通商。</p>
+      <p>那些年里它最华美的建筑——即"以弗所周边"的若干中世纪纪念建筑之一——仍立于城堡之下。<strong>伊萨贝伊清真寺</strong>的铭文将其年代定于 1375 年 3 月；它为艾登侯国统治者伊萨贝伊所建，建筑师为大马士革的 Ali ibn Mushaimish。伊萨贝伊统治至约 1390 年；是年奥斯曼苏丹巴耶济德一世夺取艾登领地。1402 年帖木儿于安卡拉击败奥斯曼后，恢复了艾登诸侯；阿亚索鲁克在此次入侵中遭难。奥斯曼在穆拉德二世治下永久回归——他于 1425 年终结了最后一位艾登侯 İzmiroğlu Cüneyd 的统治；部分资料给 1426 年。</p>
+      <p>至十五世纪，古下城已被废弃。</p>
+
+      <figure class="imgbox">
+        <img src="history/h12-isa-bey.webp" alt="自阿亚索鲁克山望伊萨贝伊清真寺">
+        <figcaption>图13 · 自阿亚索鲁克山俯瞰的伊萨贝伊清真寺。</figcaption>
+      </figure>
+
+      <h3>旅行家与发掘者</h3>
+      <p>访客不断来到废墟。意大利古物学家安科纳的奇里亚科于十五世纪到此；奥斯曼旅行家爱维亚·瑟勒比于十七世纪中叶描述了阿亚索鲁克。</p>
+      <p>现代考古学始于寻找失落的神庙。1863 年，英国铁路工程师<strong>约翰·特特尔·伍德</strong>代表大英博物馆开始寻找阿耳忒弥斯神庙；途中他掘出了剧场与其他建筑的部分。线索于 1866 年自剧场中的一则铭文而来：铭文描述了一队自神庙出发、经马格涅西亚门行进的小雕像巡行。于是伍德寻找出自该门的道路，并沿它追寻。他于 1869 年 12 月 31 日抵达神庙遗址——约在地下 6 米处。</p>
+      <p>奥地利人随后到来。维也纳大学的 Otto Benndorf 于 1893 年提议发掘；1895 年开工；1898 年他创立了<strong>奥地利考古研究所</strong>。早期战役的出土物运往维也纳，至 1906 年止；输出以 1906/07 年奥斯曼古物法为终。田野工作因第一次世界大战停顿十余年；1926 年以浴场—体育馆建筑群与基督教纪念建筑为对象恢复；二战再度停顿；1956 年——中断十九年后——以 Franz Miltner 主持的年度战役重启。他于 1954 年接任所长，并领导发掘直至 1959 年 7 月去世；这两个年份有时被报道为分歧，其实只是两件不同的事。</p>
+      <p>一些最显眼的成果更晚才到来。<strong>塞尔苏斯图书馆立面</strong>于 1970–1978 年间自其自身的倒落石块重新立起；<strong>2 号露台房屋</strong>于 1999/2000 年加装了保护屋顶。此工作从未脱离政治：土耳其于 2016 年暂停奥地利发掘，并于 2018 年允许其恢复。</p>
+
+      <figure class="imgbox">
+        <img src="history/h13-library-podium.webp" alt="重建前的图书馆高台与倒落山墙石块">
+        <figcaption>图14 · 重建前图书馆的倒落建筑构件。</figcaption>
+      </figure>
+
+      <h3>今日以弗所</h3>
+      <p>塞尔丘克——游人今日所穿行的、位于遗址旁的镇子——于 1957 年 6 月 19 日（按我们所拥有的一份记录）成为伊兹密尔省的一个区。2015 年，<strong>联合国教科文组织</strong>将以弗所列入世界遗产名录，作为四部分组成的遗产：丘库里丘土丘、古城、圣母玛利亚故居，以及阿亚索鲁克山（含阿耳忒弥斯神庙与中世纪城镇的遗存）。联合国教科文组织所给的理由，与上文所讲述的故事一致：罗马城市的纪念建筑、由海岸推移所塑造的景观、以及自安纳托利亚母女神一直延伸到基督教的宗教传统。</p>
+      <p>2025 年，遗址吸引了超过土耳其任何其他博物馆或考古遗址的访客。该部当年的统计：2,550,458（2026 年 9 月 14 日核查）。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f5-curetes-street.webp" alt="库里特斯街">
+        <figcaption>图15 · 库里特斯街自塞尔苏斯图书馆拾级而上至国家广场，两侧林立纪念建筑与店铺立面。</figcaption>
+      </figure>
+
+      <h3>常见误传的年代</h3>
+      <p>流行的以弗所叙述反复沿用若干证据并不支持的年代与数字。主要涉及其历史的：</p>
+      <table>
+        <thead>
+          <tr><th>误传</th><th>正解</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>利西马科斯于公元前 290 或 280 年代重建此城</td><td>此前他未稳固控制以弗所，故某些通俗史书所写的"约公元前 320 年"不成立；亦无来源确定年份，数字在公元前 296 至 281 年之间</td></tr>
+          <tr><td>大剧场远在利西马科斯之后才始建</td><td>发掘者将其始建定于公元前二世纪；其大理石舞台前端据铭文定于公元 85 年</td></tr>
+          <tr><td>剧场可容约 2 万人</td><td>发掘者的数字为约 2 万；许多书籍所载的 24,000、25,000 来自较早与官方来源</td></tr>
+          <tr><td>25 万为旧估计的顶值</td><td>此为旧估计之顶值，非统计数；罗马时代以弗所的近代模型远低于此</td></tr>
+          <tr><td>431 年公会议被称为第四次大公会议</td><td>它是第三次大公会议</td></tr>
+          <tr><td>出土物运往维也纳止于 1906 年</td><td>并非 1923 年；后者是一份广为流传的在线综述的错误</td></tr>
+          <tr><td>伊萨贝伊清真寺被称为塞尔柱建筑</td><td>它是 1375 年的艾登侯国作品；称为塞尔柱则归入错误王朝</td></tr>
+        </tbody>
+      </table>
+
+      <figure class="imgbox">
+        <img src="history/h14-great-theatre.webp" alt="大剧场观演区与乐池">
+        <figcaption>图16 · 大剧场的观演区与乐池，海港大道通向平原。</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ── 古城掠影 ── -->
+  <section id="page-ancient" class="page">
+    <h2>古城掠影
+      <span class="gr">Η Αρχαια Πολις · The Ancient City</span>
+    </h2>
+    <div class="map-wrap">
+
+      <p class="lede">你所穿行的这座城，是<strong>公元前三世纪后</strong>才规划出来的，在罗马治下一再重建，至中世纪末被彻底空置。下文沿<strong>下坡路线</strong>逐一经过各纪念建筑，记录已知与仍存在争论的方面。</p>
+
+      <p>以弗所的废墟并非该城最早的篇章。它们属于亚历山大的继业者之一<strong>利西马科斯</strong>在新设防的地块上所建的城——立于帕纳伊尔山与布于尔布于尔山之间，远离阿耳忒弥斯神庙旁的旧聚落——约当公元前三世纪初，虽然确切年份并无定论。</p>
+      <p>遗址自高至低倾斜而下：大理石道自上城落至塞尔苏斯图书馆，大理石街继续通向大剧场，一条列柱大道曾自此向旧港延伸。下文各节即按此序列展开。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f1-commercial-agora.webp" alt="远景商业广场">
+        <figcaption>图1 · 商业广场，远处环绕的群山。</figcaption>
+      </figure>
+
+      <h3>为何废墟离海如此之远？</h3>
+      <p>通行说法称：<strong>小迈安德罗斯河</strong>（Küçük Menderes，古典称卡斯特罗斯河）七千年间自西向海淤积，将每一座港口一并带走。但海岸实际上经历了两个方向相反、阶段不同的变迁：<strong>自古风至希腊化时代，上升的海面</strong>淹没了码头与防波堤；<strong>仅自罗马时期起，三角洲</strong>才开始向海推进，依次将每一座新港池搁浅。以弗所距离的引述取决于所取之点：旧港距今海岸约 5–6 公里。</p>
+      <p>地质考古学家将利西马科斯的迁城读作务实之举：阿耳忒弥斯神庙旁的港口正在淤塞，而皮翁山与普雷翁山之间的海湾仍提供深水锚地。斯特拉波则将此事讲述为国王的诡计：倾盆大雨中塞住排水渠，直至被淹的以弗所人屈服；Peter Scherrer 与 John Kraft 团队则将那场泛滥读作上升之海的作为，后来被记忆为国王的狡计。</p>
+      <p>罗马人接过了这场斗争：铭文记录了自尼禄时期至三世纪中叶一茬又一茬的清淤；并向西凿出一条长运河以连通开阔水域。港池从未很深，且非一代人之间便告消失。它被反复疏浚，晚期仅服务小型船只，仍沿用至十一或十二世纪，今以一片沼泽湖幸存。</p>
+
+      <h3>废墟是如何布局的？</h3>
+      <p>希腊化时代的城按规整格网规划，城墙沿布于尔布于尔山脊绵延逾 4 公里。唯独<strong>库里特斯街</strong>无视此格网——它斜向穿过山谷：考古学家读它为早于规划的仪仗大道，新城不得不迁就它。</p>
+      <p>该路线在图拉真时期仍在使用：C. Vibius Salutaris 所奉献的神像巡行，自阿耳忒弥斯神庙出发，经马格涅西亚门入城，至大剧场，再出科雷西安门。如今的步行路线正是连接同样的两点。联合国教科文组织第（三）项准则特别指出了四处纪念建筑：2 号露台房屋、塞拉皮翁、哈德良神庙与塞尔苏斯图书馆。</p>
+
+      <h3>该从哪座门起步？</h3>
+      <p>自上门起步意味着全程下坡——这是规划参观时要先定的事。以弗所设两处入口，各有售票处：南为近古马格涅西亚门的<strong>上门</strong>，北为近塞尔丘克的<strong>下门</strong>。自顶而下一路经上城，沿库里特斯街下坡，经图书馆至大剧场，这正是下文所循的次序。</p>
+      <p>对游轮旅客而言，下门更近：自库沙达瑟游轮港公路约 19 公里，而上门为 23 公里。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f3-harbour-street.webp" alt="海港大道">
+        <figcaption>图2 · 海港大道，后世朝向古港的纪念性引道。</figcaption>
+      </figure>
+
+      <h3>马格涅西亚门</h3>
+      <p><strong>马格涅西亚门</strong>是全城中最大的城门，立于现代上门以南约 300 米处；长期被误认为利西马科斯所建，2008–2009 年发掘将其年代定于约公元前 100 年。约翰·特特尔·伍德于 1869 年循 Salutaris 铭文所记的巡行路线寻获了它。</p>
+
+      <h3>国家广场与巴西利卡柱廊</h3>
+      <p><strong>国家广场</strong>（State Agora），或称上城广场，是罗马时代以弗所的公民广场：一处约 58 × 155 米、约 9,000 m² 的露天空间，四周环以柱厅，建在古风墓地之上。</p>
+      <p>其北侧沿伸<strong>巴西利卡柱廊</strong>（Basilike Stoa）：公元 11 年由 C. Sextilius Pollio 及其家族奉献予以弗所的阿耳忒弥斯、奥古斯都、提比略与城市本身；其爱奥尼亚式柱头雕有牛头。其长度通常发表为约 167 米；Stefan Groh 的勘测将其定为 195 × 20 米（将突出的端室计入）——两种数字测量的范围不同，并非真正的分歧。</p>
+      <p>广场中央的神庙长期被称为伊西斯神庙。今此标签受到怀疑，建筑被更谨慎地读作奥古斯都圣所——公元前 29 年，屋大维确实允许亚细亚的罗马公民在此建造了一座。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f4-state-agora-odeon.webp" alt="国家广场巴西利卡柱廊与奥德翁">
+        <figcaption>图3 · 国家广场的巴西利卡柱廊，后景为奥德翁。</figcaption>
+      </figure>
+
+      <h3>议事会堂，即奥德翁</h3>
+      <p>国家广场旁的小剧场被指示牌标为<strong>奥德翁</strong>，但它实为<strong>议事会堂</strong>（Bouleuterion），即市政厅。Publius Vedius Antoninus 长期被称作其创建者（约公元 150 年）；但在他所付费的大理石贴面之下，发现了一封刻有铭文的信函，显示公元 128/129 年时议事会堂已在——故他的馈赠是一次重建。按现存排数计，其座位逾 1,600 个；百科全书常作 1,400 或 1,500。</p>
+
+      <h3>普里塔涅翁与阿耳忒弥斯像</h3>
+      <p><strong>普里塔涅翁</strong>（Prytaneion）供奉着城邦的神圣炉火，由库里特斯祭司守护，其名字刻于立柱之上。Franz Miltner 的团队于 1955 年 9 月发现此建筑；今藏以弗所博物馆的罗马大理石阿耳忒弥斯像于 1956 年 9 月 18 日至 10 月 3 日出土于此。Miltner 曾认为基督徒拆毁了这座奥古斯都时期建筑；但专门的重新研究未发现有意拆毁——仅约公元 358–368 年地震所造成、从未被修复的损坏。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g3-prytaneion-cols.webp" alt="普里塔涅翁立起的两根柱">
+        <figcaption>图4 · 普里塔涅翁重新立起的立柱。</figcaption>
+      </figure>
+
+      <h3>图密善广场与塞巴斯托伊神庙</h3>
+      <p>附近一座巨大的人工台地承托着那座曾被称为<strong>图密善神庙</strong>的建筑，今以<strong>塞巴斯托伊神庙</strong>（即"诸帝之神庙"）为名。公元 89/90 年的奉献使以弗所首次获得<strong>新科罗斯</strong>头衔——即皇帝崇拜神庙的官方看守；图密善的记忆被抹除后，弗拉维乌斯家族接管了崇拜。其拱顶底层后来曾作铭文博物馆，现已关闭。</p>
+      <p>其崇拜雕像的大理石巨头与前臂今藏塞尔丘克博物馆：传统称作图密善，但许多学者今视之为提图斯。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g4-domitian-vault.webp" alt="图密善神庙拱顶底层">
+        <figcaption>图5 · 图密善神庙台地的拱顶底层。</figcaption>
+      </figure>
+
+      <h3>Memmius 纪念碑</h3>
+      <p>盖乌斯·Memmius——独裁者苏拉的外孙，后来的亚细亚总督——于奥古斯都时期立此碑以纪念其家族三代，以及苏拉对米特拉达梯的胜利。在一座曾于公元前 88 年欢迎米特拉达梯的城市里，这是一处令人不安的纪念。</p>
+
+      <h3>赫拉克勒斯门</h3>
+      <p>库里特斯街顶端，身披狮皮的赫拉克勒斯浮雕标出<strong>赫拉克勒斯门</strong>——一座古典晚期的建筑，收窄了街道并禁止车辆通行；浮雕本身是更古老的遗物，自二世纪再利用于此。</p>
+
+      <h3>库里特斯街</h3>
+      <p>赫拉克勒斯门下方，谷底承载着<strong>库里特斯街</strong>直至图书馆。它全长约 210–216 米，落差约 20 米；路面宽 6–8 米，两侧列柱柱厅深 3.5–5 米。其古名很可能是 Embolos——古典晚期对列柱大道的通称，而非导览书所说的"楔子"；今名则来自沿此街再利用的库里特斯祭司名录。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f5-curetes-street.webp" alt="库里特斯街自图书馆上升">
+        <figcaption>图6 · 库里特斯街自塞尔苏斯图书馆拾级而上至国家广场，两侧林立纪念建筑与店铺立面。</figcaption>
+      </figure>
+
+      <h3>图拉真泉</h3>
+      <p><strong>图拉真泉</strong>（Nymphaeum of Trajan）由 Tiberius Claudius Aristion 与其妻 Julia Lydia Laterane 奉献予阿耳忒弥斯与图拉真；同一家族还出资修建了供水的 210 斯塔德水道。其前台面高约 9.5 米，中央后殿立着一尊图拉真巨像，今仅余基座与双足；其雕像今藏塞尔丘克博物馆。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g6-trajans-fountain.webp" alt="图拉真泉">
+        <figcaption>图7 · 库里特斯街上的图拉真泉。</figcaption>
+      </figure>
+
+      <h3>Varius 浴场，或称 Scholastica 浴场</h3>
+      <p>Publius Quintilius Valens Varius 于一世纪末或二世纪初建此浴场；后来一位名为 Scholastikia 的基督徒妇女出资修缮。其无头坐像今仍立在浴场之中。铭文称其"虔诚而智慧"是确凿的；其年代则不然。通常宽泛地定在四或五世纪；Scherrer 主张约公元 400 年，Martin Steskal 与 Alice Waldner 主张六世纪上半叶，Ursula Quatember 则认为两种说法皆无法证明。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g7-scholastica-bath.webp" alt="Scholastica 浴场大理石门">
+        <figcaption>图8 · Scholastica 浴场中的大理石入口。</figcaption>
+      </figure>
+
+      <h3>公共厕所，以及那座并非妓院的宅子</h3>
+      <p>大理石街与库里特斯街交汇转角的东北侧，是一座公元一世纪的<strong>公共厕所</strong>：其大理石坐席架于围绕露天水池的冲水渠道之上。</p>
+      <p>相邻的那座宅子至今仍被卖给游客为"以弗所妓院"——这是导览书中流传最久的错误之一。Franz Miltner 于 1957 年读取厕所的建筑铭文时，曾将其读作妓院的证据；Werner Jobst 于 1976/77 年推翻了此说。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g8-latrines.webp" alt="公共厕所">
+        <figcaption>图9 · 公共厕所，远处可见塞尔苏斯图书馆。</figcaption>
+      </figure>
+
+      <h3>哈德良神庙</h3>
+      <p>库里特斯街上那座小巧而雕饰繁丽的立面，是所谓<strong>哈德良神庙</strong>：由 Varius 与其妻、女共同奉献予以弗所的阿耳忒弥斯、哈德良与人民，与后方的浴场成对设计。其铭文读作 117/118 年；至于它究竟是否曾为哈德良的神庙，学界公开存疑。门廊浮雕带长期被定为三或四世纪；建筑专著将其推回二世纪上半叶——因为其所嵌的转角从未被重建。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g9-temple-hadrian.webp" alt="哈德良神庙">
+        <figcaption>图10 · 库里特斯街上的哈德良神庙。</figcaption>
+      </figure>
+
+      <h3>露台房屋</h3>
+      <p>对面坡地之上，2 号<strong>露台房屋</strong>覆以现代保护屋顶，约 4,000 m²，含六户（后增为七户），所存二、三世纪壁画为整个罗马东方之最。三世纪后四分之一的一场地震终结了它作为住宅的生命；今发掘者明确排除了任何回流居住：废墟改作金属工坊，七世纪又改为水磨坊。需另购门票。</p>
+
+      <figure class="imgbox">
+        <img src="history/h8-terrace-room.webp" alt="露台房屋已发掘的房间">
+        <figcaption>图11 · 露台房屋中一间已发掘的房间。个别住宅幸存，全城人口仍是一估计数。</figcaption>
+      </figure>
+
+      <h3>八角墓</h3>
+      <p><strong>八角墓</strong>（Octagon）是一座公元前一世纪晚期的八边形大理石墓，立于库里特斯街；今仅其方形基座在原位。两个与它相连的年代互相矛盾：早期文献称清理于 1904 年，发掘卷则作 1905 年；Max Theuer 与 Josef Keil 自上方开启的墓室，部分记述作 1929 年，部分作 1926 年。</p>
+      <p>墓中曾有一具完整骨架。Hilke Thür 于 1990 年提出：这是阿尔西诺伊四世——克利奥帕特拉之妹，公元前 41 年被杀于以弗所——其形制令人忆起亚历山大灯塔，Keil 也曾判定该头骨为年轻女性。但该头骨一直在维也纳，并未在战时德国遗失；2022 年 12 月在那里被重新辨认；2025 年发表的一项研究发现了 Y 染色体。遗骸实为 11–14 岁的男孩，故阿尔西诺伊说被排除；至于为何一位罗马少年得到如此突出、埃及风格的纪念建筑，目前尚难解释。</p>
+
+      <h3>所谓安德罗克洛斯英雄祠</h3>
+      <p>八角墓旁是一座公元前二世纪的希腊化时代 U 形建筑，后被改为喷泉；古典晚期刻于其上的十字曾使其旧名得为"拜占庭喷泉"。1995 年 Thür 依据保萨尼阿斯对建城者墓地的描述，将其辨认为<strong>安德罗克洛斯神祠</strong>——但许多人存疑：此处并无墓室。</p>
+
+      <h3>塞尔苏斯图书馆</h3>
+      <p>库里特斯街脚下，视野被图书馆两层高的立面所封闭：<strong>塞尔苏斯图书馆</strong>宽 21 米、高逾 16 米。它纪念的是 Tiberius Julius Celsus Polemaeanus 本人——他亦安息于此：后殿下方的石棺中。这种荣誉通常仅留给英雄与建城者。其子 Aquila 约于 110 至 120 年代建造了它；其立面从未移位——1970–78 年于其自身地基上重新立起。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f6-library-gate.webp" alt="塞尔苏斯图书馆与马扎乌斯门">
+        <figcaption>图12 · 塞尔苏斯图书馆，右侧为马扎乌斯与米特里达梯斯门。</figcaption>
+      </figure>
+
+      <h3>马扎乌斯与米特里达梯斯门</h3>
+      <p>图书馆旁的三门并列建于公元前 4/3 年——其年代由奥古斯都在铭文中的头衔确定。铭文纪念奥古斯都、莉薇娅、阿格里帕与尤莉娅为建造者的庇护人。马扎乌斯与米特里达梯斯常被介绍为两人的释奴——马扎乌斯属奥古斯都、米特里达梯斯属阿格里帕。实际只有一半有证据：墓碑将米特里达梯斯作阿格里帕的释奴，而马扎乌斯的庇护人未见于任何铭文，发掘报告对他的说法亦相矛盾。该门于 1980–89 年大部分以原石重建。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g12-mazaeus-gate.webp" alt="马扎乌斯与米特里达梯斯三门拱">
+        <figcaption>图13 · 马扎乌斯与米特里达梯斯三门并列，介于图书馆与商业广场之间。</figcaption>
+      </figure>
+
+      <h3>商业广场</h3>
+      <p>过门即<strong>商业广场</strong>（Commercial Agora），即<strong>四方广场</strong>（Tetragonos Agora）：公元前三世纪规划于一座公元前八世纪村落之上，至公元六世纪最后一次改组。两个被引用的尺寸都正确：列柱围合的内院每边约 112 米，而整个围合建筑群（含列柱及后方百余间店铺）每边约 154 米。Peter Scherrer 记：狄奥多西一世时期该广场被重建，并随之更名为 Foros Theodosianos。</p>
+
+      <h3>大理石街与那块"广告"石刻</h3>
+      <p><strong>大理石街</strong>以其铺路石得名，连接图书馆广场与大剧场。导览书常在一块刻有一只脚、一个女人头与一个心形图案的石板前停下，称之为"历史上第一则广告"——指向妓院。这种解读毫无根据，该雕刻的意义亦不确定；而"妓院"实为一座私宅，故事两头皆不能成立。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g13-marble-slab.webp" alt="大理石铺路石上的脚印与刻痕">
+        <figcaption>图14 · 与被争议"广告"故事相关的雕刻铺路石。</figcaption>
+      </figure>
+
+      <h3>大剧场</h3>
+      <p><strong>大剧场</strong>立于大理石街的尽头。发掘者的最终出版物将始建定于公元前二世纪上半叶，而非通俗读物所说的利西马科斯时期；一则铭文将三层大理石舞台建筑定于公元 85 年；其容量已在文献中缩至约 2 万，而非某些仍被引用的 24,000–25,000。《使徒行传》十九章在此设暴动，保罗被拦住不令入内。</p>
+
+      <figure class="imgbox">
+        <img src="history/h14-great-theatre.webp" alt="大剧场观演区">
+        <figcaption>图15 · 大剧场的观演区与乐池，海港大道通向平原。</figcaption>
+      </figure>
+
+      <h3>海港大道，阿卡迪亚内</h3>
+      <p>自剧场向西、直抵旧港的是笔直列柱的<strong>海港大道</strong>（Harbour Street），即<strong>阿卡迪亚内</strong>（Arkadiane）——以阿卡狄乌斯（395–408 年在位）为名，他重建了它。发表的长度形成了两大阵营而非一个区间：约 500 米与约 600 米——很可能因起止点不同；车道约 11 米宽，两侧各有约 5 米深的列柱；据古典晚期铭文，其柱廊曾列灯。</p>
+      <p>它终点立于三座纪念性港门中间的那座——即哈德良时期的港门。此数为发掘者所给，并非定论：Groh 的勘测在街东端又添了第四座门。</p>
+
+      <figure class="imgbox">
+        <img src="city-map/f7-harbour-from-theatre.webp" alt="自剧场望向海港的笔直大道">
+        <figcaption>图16 · 海港大道自剧场笔直延伸至旧港，两侧为有顶列柱。</figcaption>
+      </figure>
+
+      <h3>海港浴场与剧场体育馆</h3>
+      <p>以弗所有四座大型罗马浴场—体育馆。<strong>海港浴场</strong>可能始于图密善时期，为今日所可见者中最大者；Peter Scherrer 将其启用归于 Tiberius Claudius Aristion 及其友人圈——他于公元 92 年任 prytanis、93 年任书记官。</p>
+      <p>导览书将晚期的重建称为"君士坦丁浴场"，此归因常被斥为不可靠。一旦正确的皇帝就位，此说便成立了：工程由亚细亚总督 Lucius Caelius Montius 在君士坦提乌斯二世治下完成，建筑群得名 Thermae Constantianae；通俗名混淆了君士坦提乌斯，并非关于君士坦丁的错误。</p>
+      <p>浴场旁，<strong>维鲁拉努斯大厅</strong>构成约 200 × 240 米的运动场地，哈德良时期由亚细亚大祭司 Claudius Verulanus 出资以大理石包覆；<strong>剧场体育馆</strong>仅部分发掘。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g16-harbour-baths.webp" alt="海港浴场砖构废墟">
+        <figcaption>图17 · 海港浴场，自剧场山眺望。</figcaption>
+      </figure>
+
+      <h3>圣母教堂</h3>
+      <p><strong>圣母教堂</strong>的长形废墟被嵌入宙斯·奥林匹奥斯与哈德良圣所的南厅。传统将 431 年的<strong>第三次大公会议</strong>置于此处——这是以弗所两次公会议之一——由亚历山大的西里尔于 6 月 22 日开幕。但会址与日期皆在争论：发掘表明该厅是为这次公会议而改造的，而约 500 年之前对玛利亚的奉献似乎不可能。</p>
+
+      <h3>维迪乌斯体育馆</h3>
+      <p><strong>维迪乌斯体育馆</strong>是一座近 13,000 m² 的浴场—体育馆，公元 147–149 年间启用，由 Marcus Claudius Publius Vedius Antoninus Phaedrus Sabinianus 出资——按 Scherrer 对其荣誉的解读，他所赢得的建筑馈赠为他挣来了"ktistes"——即"建城者"之称。</p>
+      <p>其奉献对象曾被两种方式报道：阿耳忒弥斯或阿佛洛狄忒。建筑自身的铭文解决了它：女神是阿耳忒弥斯，并肩于安东尼·庇护——其雕像立于东正面的大理石厅。该厅自 1920 年代被称为"皇帝厅"（Kaisersaal），这是 Josef Keil 所造又不喜的名字；发掘报告更愿用"大理石厅"（Marmorsaal）——得名于其地面九块花纹大理石板。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g17-vedius-rivergod.webp" alt="卡斯特罗斯河神卧像">
+        <figcaption>图18 · 卡斯特罗斯河神卧像，出土于维迪乌斯体育馆。</figcaption>
+      </figure>
+
+      <h3>体育场</h3>
+      <p>帕纳伊尔山下的<strong>体育场</strong>在尼禄时期由 Gaius Stertinius Orpex 及其家族出资重建。其东端的弧形圆头常被描述为在罗马晚期被封闭，作角斗士与野兽表演的竞技场；Groh 则将同一工程读作一座嵌入圆头的小型圆形剧场——其坐席约 40 × 50 米，将赛道自约 232 米缩短至 184 米。在附近更高的地上，Winfried Elliger 报告：Keil 早期探方出土了几何时期陶器——比希腊化时代的城早一千年。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g18-stadium-19c.webp" alt="19 世纪体育场拱门洞照片">
+        <figcaption>图19 · 19 世纪照片中的体育场入口拱门。</figcaption>
+      </figure>
+
+      <h3>角斗士墓地</h3>
+      <p>城墙之外、体育场以东 300 米处，1993 年调查发现了<strong>角斗士墓地</strong>：墓刻浮雕约公元 200 年。发掘区仅 20 m²，却含深 3 米的骨层，至少 68 人——几乎全为 20 至 30 岁的男子——许多头骨上有已愈合的伤痕，显示受过医疗。</p>
+
+      <h3>"圣保罗监狱"</h3>
+      <p>旧港附近立着一座保存完好的希腊化时代城墙塔楼，内部分隔、两层。"圣保罗监狱"一名纯为民间传说：《使徒行传》未载以弗所有任何监狱；亦无古代文献或出土物将保罗与此塔相连。他是否曾在城中被监禁，学界仍在争论。</p>
+
+      <h3>圣保罗洞穴</h3>
+      <p>布于尔布于尔山坡上的一座小洞穴，自古典晚期至 19 世纪作为教堂使用。1998 年，Renate Pillinger 于后期粉饰之下发现了壁画——其中一幅为保罗教导特克拉。</p>
+
+      <figure class="imgbox">
+        <img src="ancient-city/g19-grotto-st-paul.webp" alt="圣保罗洞穴壁画">
+        <figcaption>图20 · 圣保罗洞穴幸存壁画中的圣保罗。</figcaption>
+      </figure>
+
+      <h3>七眠者洞穴</h3>
+      <p>帕纳伊尔山东坡的<strong>七眠者洞穴</strong>是一座古典晚期墓地与崖壁教堂，由奥地利团队于 1920 年代晚期在一处采石场墓地之上发掘——该墓地在君士坦丁之前即由基督徒使用。传说：年轻基督徒被戴修斯封于墙中，至狄奥多西二世时期醒来。此长期被据此定于其统治期；但原马赛克地面之下的钱币将建筑推早了半个世纪——七眠者神祠建于五世纪。穆斯林传统多将该洞置于塔尔苏斯或阿夫辛；《古兰经》第 18 章以其自己的方式讲述这一故事。</p>
+
+      <h3>水道与水力</h3>
+      <p>至少六条引水渠将水引入城内，水力亦驱动磨坊——其中一座六世纪的石锯配有曲柄与连杆。</p>
+
+      <h3>人口</h3>
+      <p>罗马时代以弗所的人口规模仍是争论：近代密度模型给出约 3.4 万至 7.2 万；旧书则为 20 万至 25 万。</p>
+
+      <h3>衰落与废弃</h3>
+      <p>这一终结历时千年。三世纪中叶，在加利恩努斯时期，地震与哥特劫掠摧毁了城的大部；发掘者将露台房屋的毁弃定于该世纪后四分之一。君士坦丁、君士坦提乌斯二世与阿卡狄乌斯重建了它。下一次灾难通常定于 614 或 616 年，归咎于波斯战争，或以地震为另一说；钱币较年代记更精确——将全城的毁坏层定在约 610 至 616 年，部分延至 620 年代。起因仍开放；是一次灾难还是数次，学界仍没有定论。紧随其后的那道城墙至迟于 609/610 年已立，所围不及旧城的一半。</p>
+      <p>地震、阿拉伯劫掠与经济变迁随后将以弗所破碎为较小的中心：港口城市、设防的阿亚索鲁克山，以及阿奈亚海岸。下城长期被说成约九或十世纪已废弃。发掘则不然：它在十一世纪仍有人居住，仍是一处活跃的朝圣地；仅在那之后出土物才告罄——尽管圣母教堂周边的墓葬延续至十四世纪。至十五世纪，古城已空无一人。</p>
+
+      <figure class="imgbox">
+        <img src="history/h9-library-historic.webp" alt="图书馆立面重建前的黑白档案照">
+        <figcaption>图21 · 塞尔苏斯图书馆立面重建前的档案照片。</figcaption>
+      </figure>
+
+      <h3>发掘史</h3>
+      <p>约翰·特特尔·伍德先来：自 1863 年寻找阿耳忒弥斯神庙，途中部分揭出了议事会堂与大剧场。Otto Benndorf 于 1893 年提议奥地利发掘，1895 年开工。田野工作因两次世界大战停顿；1926 年恢复；Franz Miltner 自 1954 年任所长，1956 年恢复为年度战役。</p>
+
+      <table>
+        <thead>
+          <tr><th>时间</th><th>事件</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>公元前三世纪初</td><td>利西马科斯重建此城</td></tr>
+          <tr><td>约公元前 100 年</td><td>马格涅西亚门建成</td></tr>
+          <tr><td>公元 85 年</td><td>剧场三层大理石舞台</td></tr>
+          <tr><td>公元 89/90 年</td><td>塞巴斯托伊神庙奉献</td></tr>
+          <tr><td>三世纪后四分之一</td><td>地震摧毁露台房屋</td></tr>
+          <tr><td>431 年</td><td>第三次大公会议在以弗所召开</td></tr>
+          <tr><td>十五世纪</td><td>古城被废弃</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- ── 以弗所的生活 ── -->
+  <section id="page-life" class="page">
+    <h2>以弗所的生活
+    </h2>
+    <div class="map-wrap">
+
+      <p class="lede">这一节可以看见<strong>整座以弗所</strong>在公元二世纪中叶，在那个被称作"罗马治下和平"的漫长夏季所过的日子。自商业广场的吆喝至海港的帆影，自家宅内院的织机至议事会堂的半圆石座，自阿耳忒弥斯神庙的晨祭至公共浴场的蒸汽，它是罗马行省亚细亚的第一大都会，也是地中海沿岸最繁忙的港口。下文六章每章一节以考古报告、铭文与古典文献互证，还原二世纪以弗所的日常肌理。</p>
+
+      <h3>一 · 一日的经济生活</h3>
+      <p>破晓时分，以弗所人便已起身。商业广场即所谓"四方广场"的柱廊之下，商贩已在摊位后铺开晨市：陶罐、橄榄油、腌鱼、谷物、香膏、来自埃及的纸草卷、来自腓尼基的紫色染料。广场内院每边约 112 米，列柱后方的百余间店铺依次排开。每一家店铺门面约 4 米宽，向街道敞开；铺主在门外摆一张矮木桌，把货物陈列其上——这是考古学家自遗迹与马赛克商铺铭文中还原出来的陈设。</p>
+      <p>货币以<strong>塞斯特斯</strong>与<strong>第纳留斯</strong>为主；市场中央设有<strong>钱币兑换台</strong>，银行家（argentarii）在那里结算各行省的汇兑。罗马驻亚细亚行省总督的财库设于国家广场旁的巴西利卡柱廊，一切税收与贡赋皆经此流过。以弗所是亚细亚行省最大的贸易中心——斯特拉波如此记载——自陶鲁斯山脉以西亚细亚所有的商队与帆船，皆在此集散。</p>
+
+      <figure class="imgbox">
+        <img src="life/l1-agora.jpg" alt="商业广场上的商贩与柱廊">
+        <figcaption>图1 · 商业广场：柱廊下的晨市，陶罐与橄榄油摊。</figcaption>
+      </figure>
+
+      <h3>二 · 妇女、家庭与家宅</h3>
+      <p>二世纪的以弗所住宅自库里特斯街上方的坡地拾级而上即后世所谓"<strong>露台房屋</strong>"。每一户皆依山坡分层而建：底层为男主人的公共厅堂，中层为妇女与儿童的内院与卧室，顶层为晾晒与厨下。房屋中央环绕一处露天内院（atrium），中央设有蓄水池与喷泉；四周由列柱回廊环绕。考古学家于 2 号露台房屋中发现的<strong>六户人家</strong>，各占约 600 m²，墙壁上绘满庞贝式壁画，地面铺以几何马赛克。</p>
+      <p>妇女的活动以家宅为中心：编织、纺线、照护儿童、监督奴隶料理厨事。二世纪以弗所妇女在公共生活中亦有一席之地——她们担任<strong>阿尔忒弥斯祭司</strong>，出资举办公共宴席，立像纪念于广场。家中的儿童约七岁开始受教育，男孩赴学校或跟随家师学习读写与音乐，女孩则留在家中由母亲传授女红。</p>
+
+      <figure class="imgbox">
+        <img src="life/l2-house.jpg" alt="露台房屋内院中的妇女与儿童">
+        <figcaption>图2 · 露台房屋的内院：妇女纺织，儿童在喷泉旁嬉戏。</figcaption>
+      </figure>
+
+      <h3>三 · 宗教与祭祀</h3>
+      <p>以弗所的宗教是一种繁复叠合的体系：<strong>阿尔忒弥斯神庙</strong>是全城的精神中心——那座宏伟的大理石圣所自公元前四世纪始建，至二世纪已成为地中海最富有的朝圣之一。每年 5 月 24 日，全城举行为期数日的<strong>阿尔忒弥斯节</strong>，祭司自圣所出发，沿库里特斯街一路巡行至大剧场。</p>
+      <p>公共祭祀在国家广场旁的<strong>普里塔涅翁</strong>举行——那里永远燃着城邦的圣火，由库里特斯祭司世代守护。家庭祭祀则在每户内院的<strong>家神龛</strong>中进行：灶神维斯塔、家神拉尔（Lares）与护家神珀那忒斯（Penates），每日清晨由家长向其浇奠祭酒。二世纪中叶，基督教已悄悄渗入东方诸港，但在以弗所仍属少数多数市民仍在向阿尔忒弥斯、宙斯、阿佛洛狄忒与帝国神祇祈祷。</p>
+
+      <figure class="imgbox">
+        <img src="life/l3-religion.jpg" alt="走向阿尔忒弥斯神庙的祭司队伍">
+        <figcaption>图3 · 走向阿尔忒弥斯神庙的祭司队伍，手托果盘与奉献。</figcaption>
+      </figure>
+
+      <h3>四 · 娱乐、浴场与社交</h3>
+      <p>午后，以弗所人赴<strong>公共浴场</strong>。海港浴场是当时最大的浴场建筑群，占地近 200 × 240 米，内分冷水厅（frigidarium）、温水厅（tepidarium）与热水厅（caldarium）。男子入浴后，在蒸汽中洽谈商务、聆听修辞学讲座、或与朋友闲聊——罗马时代的浴场兼具社交、健身与娱乐三事。</p>
+      <p>晚间的娱乐在大剧场或体育场：剧场可容约 2 万观众，上演希腊悲剧、喜剧与哑剧；体育场则举办赛跑、拳击与角斗。二世纪中叶的以弗所，已能从埃及进口大量谷物以供养剧场的免费餐宴——这是一种由富有的捐助者（evergetae）出资的公益，他们的名字因此被铭刻于大理石柱廊之上。</p>
+
+      <figure class="imgbox">
+        <img src="life/l4-baths.jpg" alt="海港浴场内的蒸汽厅">
+        <figcaption>图4 · 海港浴场：蒸汽厅中的希腊男子，休憩与交谈。</figcaption>
+      </figure>
+
+      <h3>五 · 港口与贸易</h3>
+      <p>旧港自剧场旁的海港大道笔直延伸那是一条约 500–600 米的列柱大道，两侧为有顶柱廊，尽头即港池。二世纪以弗所的港口繁忙非常：自埃及来的运粮船、自西西里来的葡萄酒船、自黑海来的腌鱼船、自小亚细亚内陆来的羊毛与大理石料。港池虽因三角洲西进而日渐浅，但罗马人自尼禄时期起便反复疏浚，至二世纪中叶仍能容纳大型商船。</p>
+      <p>贸易品中最珍贵者为<strong>紫色染料</strong>自腓尼基推罗港中转，再由以弗所分销至亚细亚各地；其次为<strong>乳香</strong>与<strong>没药</strong>——自阿拉伯半岛经巴勒斯坦港转运。海港大道的列柱之上，每隔一段便设有一尊捐助者雕像，纪念其为港口疏浚或船坞重建所献之资。</p>
+
+      <figure class="imgbox">
+        <img src="life/l5-harbour.jpg" alt="停泊在以弗所港的商船群">
+        <figcaption>图5 · 以弗所港：商船装卸谷物与双耳陶罐，远处为卫城。</figcaption>
+      </figure>
+
+      <h3>六 · 政治与罗马秩序</h3>
+      <p>以弗所自公元前 133 年起归属罗马。二世纪时，它是亚细亚行省的<strong>事实上的首府</strong>——罗马总督自帕加马巡行至此，以弗所为其裁判巡回的一站。城内的政治运作是希腊城市传统与罗马行政结构的混合：<strong>议事会</strong>（Boule）约由 1,600 名元老组成，于剧场旁的<strong>议事会堂</strong>（Bouleuterion）集会；<strong>公民大会</strong>（Ecclesia）则于大剧场召开。</p>
+      <p>城市由<strong>执政官</strong>（Archons）与<strong>战略官</strong>（Strategi）治理，皆自富有的希腊裔家庭选出；罗马驻此的<strong>财务使</strong>（Procurator）监督税收，总督（Proconsul）每年自罗马派出。帝国崇拜设于图密善广场的<strong>塞巴斯托伊神庙</strong>——以弗所于公元 89/90 年首次获"新科罗斯"头衔，至二世纪已三度任皇帝崇拜神庙的官方看守。这是罗马秩序的象征：希腊城市的旧政体，与罗马帝国的新神权，在大理石的列柱下并立共存。</p>
+
+      <figure class="imgbox">
+        <img src="life/l6-politics.jpg" alt="议事会堂中的元老集会">
+        <figcaption>图6 · 议事会堂：元老与执政官围坐半圆石座，讨论城邦事务。</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ── 以弗所与我 ── -->
+  <section id="page-about" class="page">
+    <h2>以弗所与我
+    </h2>
+    <div class="map-wrap">
+
+      <figure class="imgbox">
+        <img src="kallion.png" alt="Kallion 本人" style="max-width:340px;border-radius:6px;">
+        <figcaption>ΚΑΛΛΙΩΝ · 卡利翁，二十岁，生于公元 150 年</figcaption>
+      </figure>
+
+      <p class="lede">我名 <strong>卡利翁</strong>（Kallion），生于<strong>公元 150 年</strong>，即皇帝<strong>马可·奥勒留</strong>在位的第五年。我家住<strong>露台房屋上方</strong>的那片山坡：那里至今未被发掘，仍长满橄榄与柏树，我每日走过，却不知千年之后是否有人会掘开那片地。我今年二十岁，师从哲学家<strong>索西帕特罗斯</strong>（Sosipatrus）；他并非名载典籍的大师，只是一位沉默寡言、眼睛像海的老者。</p>
+
+      <p>三年前，我曾进入以弗所郊区的一处<strong>哲学秘仪</strong>。我不愿细说其中的仪式——只是在那几夜之中，我随我的精神导师领会了某种超越物理实体的真理：我看见了<strong>纯净的、无忧的、有福的日光</strong>；我知晓了自己的年岁、时日会在何时结束；我能够准确回忆起过去的无数事情——那些我幼年见过的面孔、我母亲年轻时唱的摇篮曲、我父亲在我七岁时递给我的第一卷书。我亦能预见未来发生的一切：我看见自己的名字终将湮灭，看见以弗所的港湾终将为沙土所吞，看见某一日这座城会成为废墟，而废墟之上会生长起另一种人。我无法改变这些——我只是被许可看见它们，并要对每一位访问者讲述自己的故事。</p>
+
+      <p>我的城市里住过许多人：<strong>盖伦</strong>与<strong>索兰努斯</strong>两位名医师都曾在以弗所行医；更不用说古老哲人<strong>赫拉克利特</strong>，据说他曾把自己的著作藏在阿耳忒弥斯神庙的壁龛之中那是一种近乎傲慢的敬意：他不愿把书交给任何人，只愿托付给女神。在我生活的时候，以弗所还流行着著名的<strong>色诺芬</strong>的小说《<strong>哈布罗科默斯与安息娅</strong>》，那是一则关于爱情、冒险与命运的故事，城里的年轻人夜里在柱廊下朗诵它，女人们在织机边低声诵读。</p>
+
+      <p>我清楚自己的名字和故事、家人和朋友，终将在时间与海风中消逝。但我坚信<strong>灵魂的不朽</strong>，坚信<strong>至真的永恒把握</strong>——这是我师从索西帕特罗斯之后学到的一件事。下面，我想请你跟随我的一日。</p>
+
+      <h3>我的一日</h3>
+
+      <figure class="imgbox">
+        <img src="about-me/a8-stadium.jpg" alt="清晨在体育场跑步">
+        <figcaption>图1 · 破晓时分，我在帕纳伊尔山下的体育场跑步。</figcaption>
+      </figure>
+
+      <p>自破晓起，我在帕纳伊尔山下的体育场跑步——那是尼禄时期由 Gaius Stertinius Orpex 出资重建的场地，其东端的弧形圆头在晨雾中泛着苍白的光。跑完两圈后，我赴<strong>体育馆</strong>（gymnasium）：那里是青年男子聚集的地方——我在 Palaestra 涂油、舒展、与同伴角力。这是二世纪罗马希腊青年的规矩：身体的训练先于精神的训练，正如锻铁先于铸剑。</p>
+
+      <figure class="imgbox">
+        <img src="about-me/a1-gymnasium.jpg" alt="在体育馆涂油">
+        <figcaption>图2 · 体育馆的 Palaestra：涂油、舒展、与同伴角力。</figcaption>
+      </figure>
+
+      <p>巳时（约上午九时），我到索西帕特罗斯的门廊下听讲。他住在库里特斯街稍偏的一条小巷里，门廊朝北，以避开正午的日光。他让我们逐字朗读柏拉图的《斐多篇》，然后停顿许久，只说一句："你们听见了吗？"我们点头。他再问："你们真的听见了吗？"我们便再读一遍。</p>
+
+      <figure class="imgbox">
+        <img src="about-me/a2-study.jpg" alt="与索西帕特罗斯在门廊下诵读">
+        <figcaption>图3 · 与索西帕特罗斯在门廊下诵读柏拉图。</figcaption>
+      </figure>
+
+      <p>午时，我回家帮母亲。母亲<strong>罗多克勒亚</strong>（Rhodokleia）今年五十岁，她仍亲手为全家纺织衣料——在那个时代，一个世家主妇若是雇人代纺，会被视为奢侈。我帮她把羊毛缠绕成线团，听她讲我幼年的琐事。有时我帮父亲<strong>卡利斯提尼斯</strong>（Kallisthenes）打理生意——他经营一些橄榄油的出口，我替他核账、见客、在海港大道的银行家处兑换塞斯特斯。</p>
+
+      <figure class="imgbox">
+        <img src="about-me/a3-mother.jpg" alt="在母亲身边缠绕羊毛">
+        <figcaption>图4 · 在家中，我为母亲缠绕羊毛。</figcaption>
+      </figure>
+
+      <p>午后，我有时与姐姐<strong>卡莉珂瑞</strong>（Kallichore）在阳台谈话。她比我大四岁，已许配给邻城的一位青年——我们都知这桩婚姻并非出自爱情，但它会维系两家的友谊。我们站在大理石栏杆旁，望着以弗所的红瓦屋顶与远处的山，她低声问我："你真的相信灵魂不朽吗？"我说："我亲眼见过。"她沉默良久，说："我羡慕你。"</p>
+
+      <figure class="imgbox">
+        <img src="about-me/a4-sister.jpg" alt="与姐姐在阳台谈话">
+        <figcaption>图5 · 与姐姐卡莉珂瑞在阳台上，望着以弗所的屋顶。</figcaption>
+      </figure>
+
+      <p>日落前，我与朋友<strong>希罗多托斯</strong>（Herodotos）充满智慧的父亲在海港大道的尽头看落日。我们站在港池旁，望着埃及来的运粮船一面一面地收帆；他会给我背诵品达的残篇。这是我们每日不可缺的仪式。</p>
+
+      <figure class="imgbox">
+        <img src="about-me/a5-herodotos.jpg" alt="与希罗多托斯在海港看落日">
+        <figcaption>图6 · 与希罗多托斯在海港大道尽头看落日。</figcaption>
+      </figure>
+
+      <p>入夜前，我有时独自走到阿耳忒弥斯神庙的花园，在那里我会遇见<strong>埃拉西佩</strong>（Erasippe）。她是邻人西拉诺斯的女儿，十六岁，眼睛比海更蓝。我会为她弹奏<strong>七弦里拉琴</strong>，那是阿波罗的乐器，也是苏格拉底临终前最后弹奏的那件。</p>
+
+      <figure class="imgbox">
+        <img src="about-me/a6-lyre.jpg" alt="在橄榄树下为埃拉西佩弹七弦里拉琴">
+        <figcaption>图7 · 我在橄榄树下为埃拉西佩弹奏七弦里拉琴。</figcaption>
+      </figure>
+
+      <p>入夜后，我回到自己的小书房。我在蜡板上写下当日的哲学评注，正在模仿柏拉图的对话体，写一篇关于"灵魂与记忆"的短篇。我也写一些品达式的诗歌：颂歌、悲歌、胜利歌。我有许多哲理已了然于心，但我仍在学习如何用<strong>锻造过的语言</strong>写出它们——正如索西帕特罗斯反复问我的："你们真的听见了吗？"</p>
+
+      <figure class="imgbox">
+        <img src="about-me/a7-writing.jpg" alt="在油灯下写哲学评注">
+        <figcaption>图8 · 入夜后，我在油灯下写哲学评注与品达式诗歌。</figcaption>
+      </figure>
+
+      <p style="font-size:1.55rem;line-height:2;text-align:center;color:var(--gold);margin:3rem 0 1rem;letter-spacing:.03em;">συνέθιζε δὲ ἐν τῷ νομίζειν μηδὲν πρὸς ἡμᾶς εἶναι τὸν θάνατον.</p>
+
+    </div>
+  </section>
+
+  <!-- ── 文献畅读 ── -->
+  <section id="page-lit" class="page">
+    <h2>文献畅读
+      <span class="gr">Ἀναγνωσματα · Ancient Testimonia</span>
+    </h2>
+    <p class="lede">以弗所不是一座只有石头的城。以下收录了从古典炖锅语料库中检索整理的全部相关原句——希腊文原文在上，汉语译文在下。按主题分类，亦可在搜索框中检索。</p>
+
+    <div class="lit-search">
+      <input type="text" id="litSearch" placeholder="搜索作者、书名或关键词……">
+    </div>
+
+    <div class="lit-tabs">
+      <button class="on" data-group="all">全部文献</button>
+      <button data-group="inscriptions">碑铭集（57条）</button>
+      <button data-group="artemis_temple">阿尔忒弥斯神庙</button>
+      <button data-group="novel">以弗所传奇</button>
+      <button data-group="plutarch">普鲁塔克集</button>
+      <button data-group="founding">建城传说</button>
+      <button data-group="christian">基督教与书信</button>
+      <button data-group="geography">地理与港口</button>
+      <button data-group="famous">赫拉克利特与名人</button>
+      <button data-group="xenophon">色诺芬集</button>
+      <button data-group="athenaeus">阿特纳奥斯集</button>
+      <button data-group="games">竞技与节庆</button>
+      <button data-group="jewish">犹太社团</button>
+      <button data-group="papyri">纸草文书</button>
+      <button data-group="trade">物产与贸易</button>
+    </div>
+
+    <div class="lit-count" id="litCount"></div>
+    <div id="litList"></div>
+  </section>
+
+  <!-- ── 了解我的故事 ── -->
+  <section id="page-story" class="page">
+    <h2>了解我的故事
+      <span class="gr">Μυθος ἐμος · My Story</span>
+    </h2>
+    <p class="lede">我是 <span class="gr">Καλλιων</span>——一个以弗所人的名字。跟随我的视角，走进以弗所的街巷、神庙与海港——每一次对话都有不同的选择，每一条路径都通向不同的结局。</p>
+
+    <div id="story-engine" style="margin-top:2rem;text-align:center;">
+      <button id="storyBegin" style="background:var(--wine);color:#fff;border:none;padding:1rem 2.5rem;border-radius:8px;font-size:1.15rem;cursor:pointer;font-family:var(--serif-cn);font-weight:600;letter-spacing:.1em;">✦ 开始我的故事 ✦</button>
+      <p style="margin-top:1rem;color:var(--muted);font-size:.9rem;">请踏上你的以弗所旅程</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="gr">Καλλιων · Ἐφεσου μνημαι</span>
+  </footer>
+
+</div><!-- /main -->
+
+<!-- 故事入口选择页 -->
+<div id="story-entry" style="display:none;position:fixed;inset:0;z-index:350;background:rgba(15,26,48,.97);overflow-y:auto;">
+  <div style="max-width:900px;margin:0 auto;padding:3rem 2rem;">
+    <h2 style="text-align:center;color:var(--gold);font-family:var(--serif-gr);font-size:1.6rem;letter-spacing:.1em;margin-bottom:2.5rem;">Καλως ηλθες</h2>
+    <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;">
+      <button id="enterDirect" style="flex:1;min-width:280px;background:rgba(253,252,248,.08);border:1px solid var(--gold);color:#fff;padding:2.5rem 2rem;border-radius:12px;cursor:pointer;text-align:center;font-family:var(--serif-cn);transition:all .3s;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🏛</div>
+        <div style="font-size:1.3rem;font-weight:600;margin-bottom:.5rem;">直接进入故事</div>
+        <div style="color:rgba(255,255,255,.6);font-size:.9rem;">跳过人物关系，开始Kallion的旅程</div>
+      </button>
+      <button id="enterRelations" style="flex:1;min-width:280px;background:rgba(253,252,248,.08);border:1px solid var(--gold);color:#fff;padding:2.5rem 2rem;border-radius:12px;cursor:pointer;text-align:center;font-family:var(--serif-cn);transition:all .3s;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">👥</div>
+        <div style="font-size:1.3rem;font-weight:600;margin-bottom:.5rem;">查看人物关系</div>
+        <div style="color:rgba(255,255,255,.6);font-size:.9rem;">了解所有角色后再开始</div>
+      </button>
+    </div>
+    <button id="entryBack" style="display:block;margin:0 auto;background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7);padding:.6rem 2rem;border-radius:6px;cursor:pointer;font-family:var(--serif-cn);">返回</button>
+  </div>
+</div>
+
+<!-- 人物关系页 -->
+<div id="relations-page" style="display:none;position:fixed;inset:0;z-index:350;background:rgba(15,26,48,.98);overflow-y:auto;">
+  <div style="max-width:1100px;margin:0 auto;padding:3rem 2rem;">
+    <h2 style="text-align:center;color:var(--gold);font-family:var(--serif-gr);font-size:1.6rem;letter-spacing:.1em;margin-bottom:.5rem;">Προσωπα</h2>
+    <p style="text-align:center;color:rgba(255,255,255,.6);margin-bottom:2.5rem;">以弗所的众生相</p>
+    <div id="relations-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;"></div>
+    <button id="relationsBack" style="display:block;margin:2.5rem auto 0;background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7);padding:.6rem 2rem;border-radius:6px;cursor:pointer;font-family:var(--serif-cn);">返回</button>
+  </div>
+</div>
+
+<!-- Kallion对话页 -->
+<div id="dialogue-page">
+  <button id="skipDialogue" title="跳过引言对话">跳过 »</button>
+  <div class="dialogue-layout">
+    <div class="portrait-col">
+      <img class="kallion-portrait" src="kallion.png" alt="Kallion">
+    </div>
+    <div class="chat-col" id="chatCol"></div>
+  </div>
+  <div class="progress-dots" id="progressDots"></div>
+</div>
+
+<!-- 沉浸式故事覆盖层 -->
+<div id="story-overlay" style="display:none;position:fixed;inset:0;z-index:300;background:url('story/ephesus-street.jpg') center/cover no-repeat;">
+  <div style="position:absolute;inset:0;background:rgba(15,26,48,.55);"></div>
+  <div id="story-immersive" style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%;padding:2rem 3rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <div style="color:rgba(255,255,255,.8);font-family:var(--serif-gr);font-size:1.2rem;letter-spacing:.1em;">Καλλιων · Μυθος</div>
+      <button id="storyExit" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:.4rem 1rem;border-radius:4px;cursor:pointer;font-family:var(--serif-cn);font-size:.85rem;">退出故事</button>
+    </div>
+    <div style="display:flex;gap:2rem;flex:1;overflow:hidden;">
+      <div style="flex:0 0 200px;display:flex;flex-direction:column;align-items:center;">
+        <img id="story-avatar" src="" style="width:180px;height:220px;object-fit:cover;border-radius:10px;border:2px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.5);">
+        <div id="story-name" style="margin-top:.8rem;color:#fff;font-weight:600;font-size:1.1rem;text-align:center;"></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div id="story-chat" style="flex:1;overflow-y:auto;padding-right:1rem;"></div>
+        <div id="story-choices" style="display:flex;flex-direction:column;gap:.7rem;margin-top:1rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 结局大页面 -->
+<div id="ending-page" style="display:none;position:fixed;inset:0;z-index:400;background:#000;">
+  <img id="ending-img" src="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;">
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3) 0%,rgba(0,0,0,.7) 100%);"></div>
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;padding:3rem;max-width:900px;margin:0 auto;text-align:center;">
+    <div id="ending-label" style="color:var(--gold);font-size:1rem;letter-spacing:.3em;margin-bottom:1rem;">— F I N I S —</div>
+    <h2 id="ending-title" style="color:#fff;font-size:2.5rem;margin-bottom:1.5rem;font-family:var(--serif-gr);"></h2>
+    <p id="ending-text" style="color:rgba(255,255,255,.9);font-size:1.15rem;line-height:2;font-family:var(--serif-cn);margin-bottom:2rem;"></p>
+    <div id="ending-fazit" style="color:rgba(212,175,55,.85);font-size:1.05rem;line-height:2.2;font-style:italic;border-left:3px solid var(--gold);padding-left:1.5rem;text-align:left;max-width:700px;margin-bottom:2.5rem;"></div>
+    <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+      <button id="ending-restart" style="background:var(--wine);color:#fff;border:none;padding:.9rem 2.2rem;border-radius:6px;cursor:pointer;font-family:var(--serif-cn);font-weight:600;font-size:1rem;box-shadow:0 4px 15px rgba(0,0,0,.3);">重新开始</button>
+      <button id="ending-close" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.5);color:#fff;padding:.9rem 2.2rem;border-radius:6px;cursor:pointer;font-family:var(--serif-cn);font-size:1rem;">返回主页面</button>
+    </div>
+  </div>
+</div>
+
+<!-- 尾声页（所有结局返回后统一显示） -->
+<div id="epilogue-page" style="display:none;position:fixed;inset:0;z-index:450;background:#000;overflow-y:auto;">
+  <img src="story/epilogue.jpg" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;">
+  <div style="position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.4) 0%,rgba(0,0,0,.8) 100%);"></div>
+  <div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3rem 2rem;">
+    <!-- 人名标注 -->
+    <div style="position:fixed;left:8%;top:38%;color:var(--gold);font-family:var(--serif-gr);font-size:1.6rem;letter-spacing:.2em;text-shadow:0 2px 8px rgba(0,0,0,.8);">ΣΩΚΡΑΤΗΣ</div>
+    <div style="position:fixed;right:8%;top:38%;color:var(--gold);font-family:var(--serif-gr);font-size:1.6rem;letter-spacing:.2em;text-shadow:0 2px 8px rgba(0,0,0,.8);">ΚΑΛΛΙΩΝ</div>
+    <!-- 中文结语 -->
+    <p style="max-width:780px;color:#fff;font-size:1.15rem;line-height:2.4;font-family:var(--serif-cn);font-weight:600;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.9);margin-bottom:3rem;">
+      人们说，当一个人死亡时，他会在其他人心中继续生活；当一代人死亡时，文字承载不朽；当字母与残缺的刻划消亡时，第三次死亡便会降临。在第四次死亡来临之前，记忆守护着一切。我看向这以弗所、家人、我爱的人们，以及我自己，这些去了哪里？你可听到那两千年的海风？但所有终究将消逝：我们爱着的，是那使时间颤抖、归属永恒的，不朽的、纯洁的高尚灵魂。
+    </p>
+    <!-- 唯一按键 -->
+    <button id="epilogue-close" style="background:var(--wine);color:#fff;border:1px solid var(--gold);padding:1rem 2.5rem;border-radius:8px;cursor:pointer;font-family:var(--serif-cn);font-size:1.05rem;font-weight:600;letter-spacing:.1em;box-shadow:0 6px 20px rgba(0,0,0,.5);">
+      你，因回忆存在 — 继续以弗所的回忆
+    </button>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <span class="lb-close">×</span>
+  <img id="lightboxImg" src="">
+  <div class="lb-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- 还原图Lightbox -->
+<div id="recon-lightbox">
+  <span class="recon-close">×</span>
+  <img id="reconImg" src="">
+  <div class="recon-caption">
+    <h3 id="reconTitle"></h3>
+    <p id="reconDesc"></p>
+  </div>
+</div>
+
+<script src="lit-data-v2.js"></script>
+<script src="inscriptions.js"></script>
+<script src="story-data.js"></script>
+<script>
+/* ── Kallion对话系统 ── */
+const DIALOGUES=[
+  {
+    "gr": "ΧΑΙΡΕΤΕ Ω ΞΕΝΕ ΟΥ ΓΑΡ ΣΕ ΠΡΟΤΕΡΟΝ ΕΙΔΟΝ ΠΟΤΕ ΑΛΛΑ ΜΟΙ ΛΕΓΕ ΠΟΘΕΝ ΕΡΧΕΣΘΑΙ ΚΑΙ ΤΙΝΑ ΠΑΤΡΙΔΑ ΕΧΕΙΝ",
+    "zh": "你好，陌生人。我从前从未见过你——请告诉我，你从何处来，你的故土在何方？",
+    "choices": [
+      {
+        "label": "α.",
+        "gr": "ΑΠ ΕΦΕΣΟΥ ΤΗΣ ΣΗΣ ΠΟΛΕΩΣ ΗΚΩ ΦΙΛΟΣ ΔΕ ΣΟΙ ΕΓΩ ΕΙΜΙ ΤΙΣ ΔΕ ΣΥ",
+        "zh": "我从以弗所——你的这座城——来，朋友。但你是谁？"
+      },
+      {
+        "label": "β.",
+        "gr": "ΜΑΚΡΟΘΕΝ ΑΦΙΓΜΑΙ ΒΟΥΛΟΜΑΙ ΔΕ ΤΗΝΔΕ ΤΗΝ ΠΟΛΙΝ ΘΕΩΡΕΙΝ ΠΡΟΑΓΕ ΔΗ",
+        "zh": "我自远方而来，想把这座城看个究竟。你前头带路吧。"
+      },
+      {
+        "label": "γ.",
+        "gr": "ΑΝΘΡΩΠΟΣ ΠΑΣ ΞΕΙΝΟΣ ΕΝ ΤΩ ΚΟΣΜΩ ΟΥΚ ΑΞΙΟΝ ΤΗΝ ΕΜΗΝ ΠΑΤΡΙΔΑ ΠΥΝΘΑΝΕΣΘΑΙ",
+        "zh": "人本就是世间的异乡人——不必问我的故乡。"
+      }
+    ]
+  },
+  {
+    "gr": "ΕΓΩ ΚΑΛΛΙΩΝ ΠΑΤΡΟΣ ΜΕΝ ΚΑΛΛΙΣΘΕΝΟΥΣ ΜΗΤΡΟΣ ΔΕ ΡΟΔΟΚΛΕΙΑΣ ΤΗΝ ΓΑΡ ΠΟΛΙΝ ΤΑΥΤΗΝ ΟΙΚΩ ΕΝ ΤΗ ΑΚΡΑ ΟΠΟΥ ΤΟ ΤΗΣ ΑΡΤΕΜΙΔΟΣ ΙΕΡΟΝ ΕΓΩ ΔΕ ΕΝ ΛΟΓΟΙΣ ΚΑΙ ΜΟΥΣΙΚΗ ΤΕΡΠΟΜΑΙ ΟΡΩΝ ΤΑ ΤΗΣ ΗΜΕΡΑΣ ΓΙΓΝΟΜΕΝΑ ΚΑΙ ΕΜΑΥΤΟΝ ΣΚΟΠΩΝ",
+    "zh": "我叫Kallion，父亲是Καλλισθενης，母亲是Ῥοδοκλεια。我住在高城之上，就在阿尔忒弥斯神庙旁。我以言辞与音乐自娱，注视着白日所行之事，又反观自身。",
+    "choices": [
+      {
+        "label": "α.",
+        "gr": "ΤΟΙΓΑΡΥΝ ΣΥ ΜΕΝ ΕΝ ΤΗ ΠΟΛΕΙ ΜΕΝ ΕΓΩ ΔΕ ΒΟΥΛΟΜΑΙ ΤΑ ΙΕΡΑ ΚΑΙ ΤΑΣ ΟΔΟΥΣ ΘΕΩΡΕΙΝ",
+        "zh": "那么你就留在城里吧——我想先去看神殿和街道。"
+      },
+      {
+        "label": "β.",
+        "gr": "ΕΙΕΝ ΕΠΕΙ ΣΥ ΤΟΙΟΥΤΟΣ ΕΙ ΕΠΟΙ ΑΝ ΕΜΟΙ ΚΑΙ ΕΓΩ ΣΟΙ ΙΝΑ ΤΗΝ ΠΟΛΙΝ ΚΟΙΝΗ ΘΕΩΡΩΜΕΝ",
+        "zh": "好。既然你是这样的人，你我同行吧，一同把这座城看个遍。"
+      },
+      {
+        "label": "γ.",
+        "gr": "ΤΙ ΔΕ ΕΣΤΙΝ ΑΝΘΡΩΠΟΥ ΒΙΟΣ ΕΙ ΜΗ ΒΟΥΛΕΙ ΜΕΤΑ ΤΩΝ ΦΙΛΩΝ ΛΕΓΕΙΝ",
+        "zh": "若不愿与友同游交谈，人生又有何意义？"
+      }
+    ]
+  },
+  {
+    "gr": "ΑΚΟΥΩ Η ΓΑΡ ΕΦΕΣΟΣ ΑΥΤΗ ΩΣ ΟΡΑΣ ΥΠΟ ΜΕΝ ΤΟΥ ΥΔΑΤΟΣ ΚΕΙΜΕΝΗ ΥΠΟ ΔΕ ΤΩΝ ΛΙΜΕΝΩΝ ΕΙΣ ΘΑΛΑΤΤΑΝ ΕΝ ΜΕΣΩ ΜΕΝ Η ΑΓΟΡΑ ΥΠΟ ΔΕ ΤΑΣ ΟΔΟΥΣ ΤΑΣ ΣΤΟΑΣ ΚΑΙ ΤΑ ΙΕΡΑ ΙΔΡΥΤΑΙ ΕΙ ΔΕ ΒΟΥΛΕΙ ΠΡΟΑΣΙ ΣΕ ΕΓΩ ΕΠΙ ΤΟ ΘΕΑΤΡΟΝ ΟΠΟΥ ΟΙ ΕΛΛΗΝΕΣ ΑΕΙΔΟΥΣΙΝ",
+    "zh": "你听着。以弗所这座城，如你所见，傍水而建，港口通向大海。中央是广场，街道两侧立着柱廊与神殿。你若愿意，我便带你上剧院去——那里希腊人常在歌唱。",
+    "choices": [
+      {
+        "label": "α.",
+        "gr": "ΠΡΟΑΓΕ Η ΓΑΡ ΑΓΟΡΑ ΜΕ ΝΥΝ ΠΡΩΤΟΝ ΤΕΡΠΕΙ",
+        "zh": "走吧。先让我看看这广场。"
+      },
+      {
+        "label": "β.",
+        "gr": "ΕΙΣ ΤΟ ΘΕΑΤΡΟΝ ΙΩΜΕΝ ΕΠΕΙΤΑ ΓΑΡ ΚΑΙ ΤΑ ΙΕΡΑ ΟΨΟΜΕΘΑ",
+        "zh": "先去剧院，然后再去看神殿。"
+      },
+      {
+        "label": "γ.",
+        "gr": "ΕΓΩ ΜΕΝ ΑΡΕΣΚΟΜΕΝΟΣ ΥΠΟ ΤΗΣ ΣΗΣ ΦΩΝΗΣ ΕΠΟΜΑΙ ΣΟΙ ΟΠΟΥ ΑΝ ΑΓΗΣ",
+        "zh": "我已为你的言语所悦，你引我去哪里，我便去哪里。"
+      }
+    ]
+  },
+  {
+    "gr": "ΑΝΔΡΑ ΓΕΝΝΑΙΟΝ ΕΝ ΚΙΝΔΥΝΩ ΔΕΙ ΓΝΩΡΙΖΕΙΝ ΩΣ ΠΙΝΔΑΡΟΣ ΦΗΣΙΝ ΑΛΛΑ ΣΥ ΓΕ Ω ΞΕΙΝΕ ΕΙ ΚΑΙ ΜΗΔΕΝ ΗΜΙΝ ΚΟΙΝΟΝ ΕΧΕΙΣ ΟΜΩΣ ΤΟΛΜΑΣ ΕΙΣ ΤΗΝ ΠΟΛΙΝ ΤΑΥΤΗΝ ΑΦΙΚΝΕΣΘΑΙ ΛΕΓΕ ΔΗ ΤΙ ΕΣΤΙΝ Ο ΣΥ ΖΗΤΕΙΣ",
+    "zh": "品达有言：\"高贵之人须在危险中方能识得。\"但你这陌生人，即便与我素无交情，也敢来到这座城。告诉我，你究竟在寻找什么？",
+    "choices": [
+      {
+        "label": "α.",
+        "gr": "ΖΗΤΩ ΜΕΝ ΟΥΔΕΝ ΑΛΛΟ Η ΤΗΝ ΜΝΗΜΗΝ ΤΩΝ ΓΕΝΟΜΕΝΩΝ ΕΝ ΤΗ ΠΟΛΕΙ ΤΑΥΤΗ",
+        "zh": "我所寻别无他物——唯有这座城所经历的一切的记忆。"
+      },
+      {
+        "label": "β.",
+        "gr": "ΖΗΤΩ ΤΟΝ ΒΙΟΝ ΟΝ ΠΩΣ ΕΓΩ ΟΦΕΙΛΩ ΖΗΝ",
+        "zh": "我在寻找我应当如何度过的人生。"
+      },
+      {
+        "label": "γ.",
+        "gr": "ΖΗΤΩ ΟΥΔΕΝ Η ΓΑΡ ΨΥΧΗ Η ΕΜΗ ΟΙΔΕΝ ΟΠΟΙ ΠΟΡΕΥΕΣΘΑΙ",
+        "zh": "我什么也不寻。我的灵魂自知道该往何处去。"
+      }
+    ]
+  }
+];
+
+let dialogueStep=0;
+let dialogueDone=false;
+const chatCol=document.getElementById('chatCol');
+
+function showDialogue(){
+  const dp=document.getElementById('dialogue-page');
+  dp.classList.add('show');
+  chatCol.innerHTML='';
+  dialogueStep=0;
+  setTimeout(renderKallionLine,500);
+}
+
+function makeBubble(speaker,gr,zh){
+  const b=document.createElement('div');
+  b.className='bubble '+speaker;
+  b.innerHTML=
+    '<button class="toggle-zh">显示中译</button>'+
+    '<div class="bubble-text">'+gr+'</div>'+
+    '<div class="bubble-zh">'+zh+'</div>';
+  b.querySelector('.toggle-zh').addEventListener('click',function(e){
+    e.stopPropagation();
+    b.classList.toggle('zh-on');
+    this.textContent=b.classList.contains('zh-on')?'隐藏中译':'显示中译';
+  });
+  chatCol.appendChild(b);
+  chatCol.scrollTop=chatCol.scrollHeight;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
+  return b;
+}
+
+function renderKallionLine(){
+  const d=DIALOGUES[dialogueStep];
+  makeBubble('kallion',d.gr,d.zh);
+  setTimeout(renderChoices,900);
+}
+
+function renderChoices(){
+  const d=DIALOGUES[dialogueStep];
+  const wrap=document.createElement('div');
+  wrap.className='choices';
+  d.choices.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.innerHTML='<span class="choice-label">'+c.label+'</span>'+c.gr+'<button class="toggle-zh" style="background:none;border:1px solid #4a2a5a;color:#4a2a5a;padding:.15rem .5rem;font-size:.7rem;cursor:pointer;border-radius:3px;margin-left:.5rem;font-family:var(--serif-cn);">显示中译</button><span class="choice-zh" style="display:none;margin-top:.3rem;font-size:.85rem;color:#555;font-family:var(--serif-cn);">'+c.zh+'</span>';
+    btn.querySelector('.toggle-zh').addEventListener('click',function(e){
+      e.stopPropagation();
+      const zh=btn.querySelector('.choice-zh');
+      const vis=zh.style.display==='block';
+      zh.style.display=vis?'none':'block';
+      this.textContent=vis?'显示中译':'隐藏中译';
+    });
+    btn.addEventListener('click',()=>{
+      wrap.remove();
+      makeBubble('player',c.gr,c.zh);
+      dialogueStep++;
+      if(dialogueStep>=DIALOGUES.length){
+        setTimeout(finishDialogue,1200);
+      } else {
+        setTimeout(renderKallionLine,1000);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+  chatCol.appendChild(wrap);
+  chatCol.scrollTop=chatCol.scrollHeight;
+  setTimeout(()=>{
+    wrap.querySelectorAll('.choice-btn').forEach((b,i)=>{
+      setTimeout(()=>b.classList.add('show'),i*200);
+    });
+  },100);
+  const dots=document.getElementById('progressDots');
+  dots.innerHTML='';
+  for(let i=0;i<DIALOGUES.length;i++){
+    const dot=document.createElement('div');
+    dot.className='dot'+(i<dialogueStep?' done':'')+(i===dialogueStep?' active':'');
+    dots.appendChild(dot);
+  }
+}
+
+function finishDialogue(){
+  dialogueDone=true;
+  const dp=document.getElementById('dialogue-page');
+  dp.classList.remove('show');
+  document.getElementById('main').classList.add('reveal');
+}
+
+/* ── 跳过引言对话 ── */
+document.getElementById('skipDialogue').addEventListener('click',function(){
+  finishDialogue();
+});
+
+/* ── 进入首页 ── */
+document.getElementById('enterBtn').addEventListener('click',function(){
+  document.getElementById('landing').classList.add('hidden');
+  showDialogue();
+});
+
+/* ── Kallion沉浸式故事引擎 ── */
+let storyStep='n0';
+const ENDINGS={
+  endA:{title:'结局Α · 圆满',img:'story/endA.jpg',text:'Kallion娶了Erasippe，父亲还清债务，Philostratus离开以弗所。',
+    fazit:'"Quis est enim, qui aut quam diuturnum esse se putet, cum mortalis sit? An qui non videt, fortunam eandem manere non posse? — Cicero, Tusculanae Disputationes"<br><br>谁能认为自己会长久，既然终有一死？谁看不见命运之轮永不停转？Kallion与Erasippe的幸福并非理所当然，而是在债务、爱情、友情的重重漩涡中挣得的安宁。真正的富有不是塔兰特，而是与所爱之人共看海港落日。'},
+  endB:{title:'结局Β · 遗憾',img:'story/endB.jpg',text:'Erasippe被迁往希俄斯岛，Kallion留在Selene身边。',
+    fazit:'"Amisissem etiam me ipsum, si illum amisissem. — Cicero, de Amicitia"<br><br>若失去他，我连自己也将失去。Kallion没有失去Selene的友情，却永远失去了Erasippe的笑容。有些选择带来的不是毁灭，而是终身的、温柔的遗憾——这比悲剧更深刻，也更接近人生的真相。'},
+  endC:{title:'结局Γ · 流亡',img:'story/endC.jpg',text:'Kallion与Herodotos乘船前往克里特，远离以弗所。',
+    fazit:'"Navigare necesse est, vivere non est necesse. — Pompeius"<br><br>航行是必要的，活着却不是。Kallion选择了大海而非镣铐。在罗马统治的阴影下，逃亡并非懦弱，而是一个自由人最后的尊严。以弗所的灯火渐远，但爱琴海的风告诉他：城邦会消逝，灵魂永不。'},
+  endD:{title:'结局Δ · 沉沦',img:'story/endD.jpg',text:'父亲自缢，宅邸被夺，Kallion沦为田间贫民。',
+    fazit:'"O Fortunabilis, velut Lunae varietate mutabilis, semper crescis aut decrescis! — Medieval, after Boethius"<br><br>哦，命运女神，如月亮般变幻无常，永远在盈缺之间。Kallion的失败并非个人的过错，而是整个时代的缩影——罗马银行家的贪欲、城邦律法的无力、底层家庭在风暴中的脆弱。这是以弗所本身的命运。'},
+  endE:{title:'结局Ε · 中道',img:'story/endE.jpg',text:'Kallion娶了Philinna，父亲得救，Philostratus成了姻亲；Erasippe远走希俄斯岛。他住在宅邸中，心如止水，却带忧愁。',
+    fazit:'"In medio virtus. — Latin adage, after Aristotle"<br><br>德性居于中道。Kallion没有走向激情的极端，也没有走向哲学的极端，他选择了中间——娶一个不爱的人，救一个将倾的家。'},
+  endF:{title:'结局Ζ · 逃离',img:'story/endF.jpg',text:'Kallion与Kleio逃往Lesbos岛，住在海边小屋。她弹琴，他写作，无人相识，灵魂自由。',
+    fazit:'"Felix qui potuit rerum cognoscere causas. — Vergil, Georgics"<br><br>幸福者，能洞悉万物之因。Kallion洞悉了以弗所的虚伪、债务的枷锁、城邦的囚笼——于是他逃了。柏拉图说哲人逃离城邦，他逃到了Lesbos的海边。写作是他的船，Kleio的琴是他的帆。人们不认识他，但他终于认识了自己。'},
+  endG:{title:'结局Η · 和解',img:'story/endG.jpg',text:'Kallichore嫁Philostratus，Kallion娶Erasippe，两家合为一体。父亲重新振作，他心中充满喜悦。',
+    fazit:'"Amicitia, nisi inter bonos, esse non potest. — Cicero, de Amicitia"<br><br>友谊，只存在于好人之间。Kallion没有让仇敌变成朋友，而是让仇敌变成了姻亲——姐姐嫁Philostratus，自己娶Erasippe，两家合为一体。巴门尼德说"一"是万物的本原，Kallion把对立的两家合成了"一"。爱神上升到美本身，他上升了，便找到了美。'},
+  endH:{title:'结局Θ · 哲人的独身',img:'story/endH.jpg',text:'Kallion未娶任何人，在柱廊下教导青年。无人赞美，但他不需要。他的人生成了寻求真理的人生。',
+    fazit:'"Vitam nisi quis sibi ipsi ratione ipsa describit, tanquam navi sine gubernatore vagari. — Cicero, Hortensius (fr.)"<br><br>若不凭理性为自己的人生画出航线，便如无舵之船漂流。Kallion选择了独身、选择了柱廊、选择了教导青年——不是因为没有人爱他，而是因为他更爱真理。苏格拉底说未经省察的人生不值得过，他省察了；说哲人寻求真理，他寻求了。寻求本身，便是善。'}
+};
+
+document.getElementById('storyBegin').addEventListener('click',function(){
+  document.getElementById('story-entry').style.display='block';
+});
+
+document.getElementById('entryBack').addEventListener('click',function(){
+  document.getElementById('story-entry').style.display='none';
+});
+
+document.getElementById('enterDirect').addEventListener('click',function(){
+  document.getElementById('story-entry').style.display='none';
+  document.getElementById('story-overlay').style.display='block';
+  document.getElementById('story-chat').innerHTML='';
+  storyStep='n0';
+  renderStoryNode();
+});
+
+document.getElementById('enterRelations').addEventListener('click',function(){
+  document.getElementById('relations-page').style.display='block';
+});
+
+document.getElementById('relationsBack').addEventListener('click',function(){
+  document.getElementById('relations-page').style.display='none';
+});
+
+// 人物关系数据
+const RELATIONS_DATA=[
+  {img:'kallion.png',name:'Καλλιων',zh:'Kallion — 主人公，Kallisthenes之子，家道中落的青年，深爱Erasippe却陷入多重情感纠葛'},
+  {img:'story/erasippe.jpg',name:'Ερασιππη',zh:'Erasippe — MegaMedes之女，Kallion的初恋，纯洁而隐秘'},
+  {img:'story/selene.jpg',name:'Σεληνη',zh:'Selene — 艺妓，聪慧自由，暗中帮助Kallion，暗恋他'},
+  {img:'story/staatiera.jpg',name:'Στατειρα',zh:'Stateira — Selene之妹，被卖为侍女，炽热而神秘，与Erasippe有隐秘情愫'},
+  {img:'story/herodotos.jpg',name:'Ηροδοτος',zh:'Herodotos — Kallion的挚友，守城士兵，正直勇敢'},
+  {img:'story/kleio.jpg',name:'Κλειω',zh:'Kleio — 里拉琴手，Herodotos的恋人，后被Kallion吸引'},
+  {img:'story/kallichore.jpg',name:'Καλλικορη',zh:'Kallichore — Kallion的姐姐，温柔贤淑，却爱上宿敌Philostratus'},
+  {img:'story/philinna.jpg',name:'Φιλιννα',zh:'Philinna — Philostratus之妹，骄傲强势，对Kallion产生复杂情感'},
+  {img:'story/philostratus.jpg',name:'Φιλοστρατος',zh:'Philostratus — 罗马银行家，反派，觊觎Erasippe，与Kallion为敌'},
+  {img:'story/kallisthenes.jpg',name:'Καλλισθενης',zh:'Kallisthenes — Kallion之父，破产船主，因债务憔悴'},
+  {img:'story/rhodokleia.jpg',name:'Ροδοκλεια',zh:'Rhodokleia — Kallion之母，慈爱但软弱'}
+];
+(function(){
+  const grid=document.getElementById('relations-grid');
+  RELATIONS_DATA.forEach(function(r){
+    const card=document.createElement('div');
+    card.style.cssText='background:rgba(253,252,248,.06);border:1px solid rgba(212,175,55,.3);border-radius:10px;overflow:hidden;text-align:center;';
+    card.innerHTML='<img src="'+r.img+'" style="width:100%;height:280px;object-fit:cover;object-position:top;">'+
+      '<div style="padding:1rem;">'+
+      '<div style="color:var(--gold);font-family:var(--serif-gr);font-size:1.1rem;margin-bottom:.5rem;">'+r.name+'</div>'+
+      '<div style="color:rgba(255,255,255,.75);font-size:.85rem;line-height:1.7;font-family:var(--serif-cn);">'+r.zh+'</div>'+
+      '</div>';
+    grid.appendChild(card);
+  });
+})();
+
+document.getElementById('storyExit').addEventListener('click',function(){
+  document.getElementById('story-overlay').style.display='none';
+});
+
+function renderStoryNode(){
+  const node=STORY_NODES[storyStep];
+  if(!node) return;
+  document.getElementById('story-avatar').src=node.img;
+  document.getElementById('story-name').textContent=node.name;
+  const chat=document.getElementById('story-chat');
+  const b=document.createElement('div');
+  b.style.cssText='background:'+(node.speaker==='kallion'?'rgba(253,252,248,.92)':'rgba(212,175,55,.92)')+';border-left:4px solid '+(node.speaker==='kallion'?'#4a2a5a':'#8b6914')+';padding:1.2rem 1.5rem;margin-bottom:1rem;border-radius:0 10px 10px 0;opacity:0;transform:translateY(15px);transition:all .6s;';
+  b.innerHTML=
+    (node.scene?'<img src="'+node.scene+'" style="width:100%;height:auto;border-radius:8px;margin-bottom:.8rem;display:block;">':'')+
+    '<div style="font-weight:700;color:#4a2a5a;margin-bottom:.5rem;font-size:1rem;">'+node.name+'</div>'+
+    '<div style="font-family:var(--serif-gr);font-size:1.25rem;line-height:2.1;color:#222;margin-bottom:.8rem;">'+node.gr+'</div>'+
+    '<button style="background:none;border:1px solid #4a2a5a;color:#4a2a5a;padding:.25rem .7rem;font-size:.8rem;cursor:pointer;border-radius:4px;font-family:var(--serif-cn);" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display===\'block\'?\'none\':\'block\'">显示中译</button>'+
+    '<div style="display:none;margin-top:.6rem;font-family:var(--serif-cn);font-size:1rem;line-height:1.9;color:#444;">'+node.zh+'</div>';
+  chat.appendChild(b);
+  // 图片先行：滚动让新气泡顶部（含场景图）进入视野，而非停在底部文字
+  function scrollToBubbleTop(){
+    const chatRect=chat.getBoundingClientRect();
+    const bRect=b.getBoundingClientRect();
+    chat.scrollTop += (bRect.top - chatRect.top) - 8;
+  }
+  scrollToBubbleTop();
+  // 图片加载完成后再校正一次（高度变化会改变气泡位置）
+  const img=b.querySelector('img');
+  if(img){
+    if(img.complete){ scrollToBubbleTop(); }
+    else { img.addEventListener('load', scrollToBubbleTop); }
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.opacity='1';b.style.transform='translateY(0)';}));
+  const choicesBox=document.getElementById('story-choices');
+  choicesBox.innerHTML='';
+  if(node.end){
+    setTimeout(()=>showEnding(storyStep),1500);
+    return;
+  }
+  node.choices.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.style.cssText='background:rgba(255,255,255,.9);border:1px solid rgba(212,175,55,.5);border-radius:8px;padding:.9rem 1.3rem;cursor:pointer;text-align:left;font-size:1rem;color:#333;line-height:1.8;opacity:0;transform:translateX(-15px);transition:all .5s;';
+    btn.innerHTML='<span style="font-family:var(--serif-cn);font-weight:700;color:#8b6914;margin-right:.5rem;">'+c.text+'</span>'+c.zh;
+    btn.addEventListener('click',()=>{storyStep=c.next;renderStoryNode();});
+    choicesBox.appendChild(btn);
+    setTimeout(()=>{btn.style.opacity='1';btn.style.transform='translateX(0)';},i*200);
+  });
+}
+
+function showEnding(key){
+  const e=ENDINGS[key]||{title:key,img:'story/endA.jpg',text:'',fazit:''};
+  document.getElementById('story-overlay').style.display='none';
+  document.getElementById('ending-page').style.display='block';
+  document.getElementById('ending-img').src=e.img;
+  document.getElementById('ending-title').textContent=e.title;
+  document.getElementById('ending-text').textContent=e.text;
+  document.getElementById('ending-fazit').innerHTML=e.fazit;
+}
+
+document.getElementById('ending-restart').addEventListener('click',function(){
+  document.getElementById('ending-page').style.display='none';
+  document.getElementById('story-chat').innerHTML='';
+  document.getElementById('story-overlay').style.display='block';
+  storyStep='n0';
+  renderStoryNode();
+});
+
+document.getElementById('ending-close').addEventListener('click',function(){
+  document.getElementById('ending-page').style.display='none';
+  document.getElementById('epilogue-page').style.display='block';
+});
+
+document.getElementById('epilogue-close').addEventListener('click',function(){
+  document.getElementById('epilogue-page').style.display='none';
+  document.getElementById('story-overlay').style.display='none';
+  document.getElementById('main').style.display='block';
+});
+
+/* ── 页面切换 ── */
+const links=document.querySelectorAll('nav.topbar a');
+const pages=document.querySelectorAll('section.page');
+links.forEach(a=>{
+  a.addEventListener('click',()=>{
+    const target=a.dataset.page;
+    links.forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    pages.forEach(p=>p.classList.remove('visible'));
+    document.getElementById('page-'+target).classList.add('visible');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ── Lightbox 图片放大 ── */
+const lb=document.getElementById('lightbox');
+const lbImg=document.getElementById('lightboxImg');
+const lbCap=document.getElementById('lightboxCaption');
+document.querySelectorAll('.imgbox').forEach(box=>{
+  box.addEventListener('click',()=>{
+    const src=box.dataset.src;
+    if(!src)return;
+    lbImg.src=src;
+    const h3=box.parentElement.querySelector('.body h3');
+    lbCap.textContent=h3?h3.textContent:'';
+    lb.classList.add('show');
+  });
+});
+lb.addEventListener('click',()=>lb.classList.remove('show'));
+
+/* ── 双选项子菜单切换 ── */
+const subStop=document.getElementById('sub-stop');
+const subWalk=document.getElementById('sub-walk');
+const cityStop=document.getElementById('city-stop');
+const cityWalk=document.getElementById('city-walk');
+subStop.addEventListener('click',()=>{
+  subStop.classList.add('active');subWalk.classList.remove('active');
+  cityStop.style.display='';cityWalk.style.display='none';
+});
+subWalk.addEventListener('click',()=>{
+  subWalk.classList.add('active');subStop.classList.remove('active');
+  cityWalk.style.display='';cityStop.style.display='none';
+});
+
+/* ── 交互地图：红点导航球拖动 ── */
+const navBall=document.getElementById('navBall');
+const mapBox=document.getElementById('mapBox');
+let isDragging=false;
+let dragOffsetX=0,dragOffsetY=0;
+
+navBall.addEventListener('mousedown',startDrag);
+navBall.addEventListener('touchstart',startDrag,{passive:false});
+function startDrag(e){
+  e.preventDefault();
+  isDragging=true;
+  navBall.classList.add('dragging');
+  const pt=getPoint(e);
+  const rect=mapBox.getBoundingClientRect();
+  const ballRect=navBall.getBoundingClientRect();
+  dragOffsetX=pt.x-ballRect.left+rect.left;
+  dragOffsetY=pt.y-ballRect.top+rect.top;
+  document.addEventListener('mousemove',dragMove);
+  document.addEventListener('touchmove',dragMove,{passive:false});
+  document.addEventListener('mouseup',endDrag);
+  document.addEventListener('touchend',endDrag);
+}
+function getPoint(e){
+  if(e.touches&&e.touches[0])return{x:e.touches[0].clientX,y:e.touches[0].clientY};
+  return{x:e.clientX,y:e.clientY};
+}
+function dragMove(e){
+  if(!isDragging)return;
+  e.preventDefault();
+  const pt=getPoint(e);
+  const rect=mapBox.getBoundingClientRect();
+  let x=pt.x-rect.left-dragOffsetX;
+  let y=pt.y-rect.top-dragOffsetY;
+  x=Math.max(0,Math.min(rect.width-36,x));
+  y=Math.max(0,Math.min(rect.height-36,y));
+  navBall.style.left=x+'px';
+  navBall.style.top=y+'px';
+}
+function endDrag(){
+  isDragging=false;
+  navBall.classList.remove('dragging');
+  document.removeEventListener('mousemove',dragMove);
+  document.removeEventListener('touchmove',dragMove);
+  document.removeEventListener('mouseup',endDrag);
+  document.removeEventListener('touchend',endDrag);
+  /* 拖动结束后检测是否靠近地标 */
+  setTimeout(checkProximity,100);
+}
+
+/* ── 地标数据与渲染 ── */
+const LANDMARKS=[
+  {name:'凯尔苏斯图书馆',x:12,y:3,img:'reconstructions/01_celsus_library.jpg',desc:'为纪念亚细亚总督凯尔苏斯而建，曾藏书一万二千卷。'},
+  {name:'图书馆广场',x:18,y:8,img:'reconstructions/01_celsus_library.jpg',desc:'图书馆前的开放广场，市民集会与读书之所。'},
+  {name:'哈德良门',x:15,y:12,img:'reconstructions/02_hadrian_gate.jpg',desc:'纪念哈德良巡幸的凯旋门，库瑞忒斯大街的起点。'},
+  {name:'安德罗克洛斯英雄墓',x:17,y:16,img:'reconstructions/02_hadrian_gate.jpg',desc:'爱奥尼亚建城者安德罗克洛斯的纪念碑。'},
+  {name:'八角亭',x:14,y:19,img:'reconstructions/10_hadrian_temple.jpg',desc:'疑为纪念屋大维娅的陵墓，八角形建筑。'},
+  {name:'哈德良神庙',x:28,y:19,img:'reconstructions/10_hadrian_temple.jpg',desc:'供奉被神化的哈德良的科林斯柱式神庙。'},
+  {name:'瓦里乌斯浴场',x:30,y:23,img:'reconstructions/11_varius_bath.jpg',desc:'罗马时期的公共浴场，附设健身房与图书馆。'},
+  {name:'图拉真喷泉',x:32,y:28,img:'reconstructions/09_trajan_fountain.jpg',desc:'八角形喷泉壁龛，昔日清泉涌出。'},
+  {name:'库瑞忒斯大街',x:34,y:38,img:'reconstructions/04_curetes_street.jpg',desc:'从哈德良门到图书馆的主街，两侧柱廊林立。'},
+  {name:'梅米乌斯纪念碑',x:44,y:42,img:'reconstructions/04_curetes_street.jpg',desc:'纪念西庇阿斯家族的凯旋纪念碑。'},
+  {name:'胜利女神雕像',x:38,y:46,img:'reconstructions/09_trajan_fountain.jpg',desc:'展开双翼的 Nike 残雕，装饰于喷泉与拱门。'},
+  {name:'议事厅宴会厅',x:53,y:47,img:'reconstructions/08_bouleuterion.jpg',desc:'议事厅附属的宴会厅，供奉公共圣火。'},
+  {name:'双碑神庙区',x:60,y:46,img:'reconstructions/08_bouleuterion.jpg',desc:'两座纪念性祭坛并列的神圣区域。'},
+  {name:'议会厅（Bouleuterion）',x:66,y:49,img:'reconstructions/08_bouleuterion.jpg',desc:'城邦议事会集会场所，可容纳约1400人。'},
+  {name:'音乐厅（Odeion）',x:68,y:53,img:'reconstructions/08_bouleuterion.jpg',desc:'小型半圆形剧场，音乐演出与议事兼用。'},
+  {name:'公民广场（Agora）',x:56,y:67,img:'reconstructions/07_agora.jpg',desc:'城市的商业与社交中心，四周柱廊环绕。'},
+  {name:'多米提安神庙基座',x:32,y:62,img:'reconstructions/10_hadrian_temple.jpg',desc:'供奉多米提安的神庙高台，后改建为涅尔瓦神庙。'},
+  {name:'山坡住宅区',x:22,y:40,img:'reconstructions/06_terrace_houses.jpg',desc:'贵族宅邸，墙面饰有精美的灰泥壁画与马赛克。'},
+  {name:'卡利翁的家',x:10,y:52,img:'kallion.png',desc:'卡利翁（Kallion）的宅邸——位于露台房屋上方未经发掘的山坡。他生于公元150年，师从哲学家索西帕特罗斯，坚信灵魂的不朽。'},
+  {name:'阿尔忒弥斯神庙区域',x:15,y:6,img:'reconstructions/03_artemis_temple.jpg',desc:'古代世界七大奇迹之一，今日仅余一根孤柱。'},
+];
+
+/* 渲染地标 */
+const mapBoxEl=document.getElementById('mapBox');
+LANDMARKS.forEach((lm,i)=>{
+  const el=document.createElement('div');
+  el.className='landmark'+(lm.name==='卡利翁的家'?' home-pin':'');
+  el.style.left=lm.x+'%';
+  el.style.top=lm.y+'%';
+  el.innerHTML='<div class="pin"></div><div class="label">'+lm.name+'</div>';
+  el.addEventListener('click',(e)=>{
+    e.stopPropagation();
+    openRecon(lm);
+  });
+  mapBoxEl.appendChild(el);
+});
+
+/* 还原图Lightbox */
+const reconLb=document.getElementById('recon-lightbox');
+const reconImg=document.getElementById('reconImg');
+const reconTitle=document.getElementById('reconTitle');
+const reconDesc=document.getElementById('reconDesc');
+function openRecon(lm){
+  reconImg.src=lm.img;
+  reconTitle.textContent=lm.name;
+  reconDesc.textContent=lm.desc;
+  reconLb.classList.add('show');
+}
+reconLb.addEventListener('click',()=>reconLb.classList.remove('show'));
+
+/* ── 红点靠近地标自动检测 ── */
+let autoOpened=null;
+function checkProximity(){
+  if(isDragging)return;
+  const ballRect=navBall.getBoundingClientRect();
+  const mapRect=mapBoxEl.getBoundingClientRect();
+  const ballX=ballRect.left-mapRect.left+ballRect.width/2;
+  const ballY=ballRect.top-mapRect.top+ballRect.height/2;
+  let found=null;
+  for(const lm of LANDMARKS){
+    const lmX=mapRect.width*lm.x/100;
+    const lmY=mapRect.height*lm.y/100;
+    const dist=Math.sqrt(Math.pow(ballX-lmX,2)+Math.pow(ballY-lmY,2));
+    if(dist<60){found=lm;break;}
+  }
+  if(found&&found!==autoOpened){
+    autoOpened=found;
+    openRecon(found);
+  }
+  if(!found){autoOpened=null;}
+}
+
+/* ── 文献渲染 ── */
+const GROUP_LABEL={
+  founding:'建城传说',artemis_temple:'阿尔忒弥斯神庙',geography:'地理与港口',
+  famous:'赫拉克利特与名人',novel:'以弗所传奇',christian:'基督教与书信',
+  jewish:'犹太社团',papyri:'纸草文书',plutarch:'普鲁塔克集',athenaeus:'阿特纳奥斯集',
+  xenophon:'色诺芬集',games:'竞技与节庆',trade:'物产与贸易',other:'其他'
+};
+function getGroup(n){return GROUP_OF[n]||'other';}
+
+let currentGroup='all';
+let searchTerm='';
+
+function renderLit(){
+  const list=document.getElementById('litList');
+  const count=document.getElementById('litCount');
+
+  /* 碑铭集 */
+  if(currentGroup==='inscriptions'){
+    let items=INSCDATA;
+    if(searchTerm){
+      const s=searchTerm.toLowerCase();
+      items=items.filter(d=>
+        (d.id&&d.id.toLowerCase().includes(s))||
+        (d.gr&&d.gr.toLowerCase().includes(s))||
+        (d.findspot&&d.findspot.toLowerCase().includes(s))||
+        (d.note&&d.note.toLowerCase().includes(s))
+      );
+    }
+    count.textContent='共 '+items.length+' 条碑铭（来源：Packhum PHI / McCabe, Ephesos）';
+    if(!items.length){
+      list.innerHTML='<p style="color:#999;padding:2rem;text-align:center;">未找到匹配的碑铭</p>';
+      return;
+    }
+    list.innerHTML=items.map((d,i)=>{
+      const gr=(d.gr||'').replace(/</g,'&lt;');
+      const note=(d.note||'').replace(/</g,'&lt;');
+      const period=(d.period||'').replace(/</g,'&lt;');
+      return `<div class="insc-entry">
+        <div class="insc-head">
+          <span class="insc-id">${d.id}</span>
+          <span class="insc-find">${d.findspot||'发现地点不详'}</span>
+        </div>
+        ${period?`<div style="font-size:.82rem;color:var(--gold);margin-bottom:.5rem;letter-spacing:.05em;">📜 ${period}</div>`:''}
+        <span class="insc-gr">${gr}</span>
+        <button class="toggle-zh" data-i="${i}">显示中译</button>
+        <div class="insc-zh" id="insc-zh-${i}">
+          <strong>【译注】</strong>${note}
+        </div>
+      </div>`;
+    }).join('');
+    /* 绑定按钮 */
+    list.querySelectorAll('.toggle-zh').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const zi=document.getElementById('insc-zh-'+btn.dataset.i);
+        zi.classList.toggle('show');
+        btn.textContent=zi.classList.contains('show')?'隐藏中译':'显示中译';
+      });
+    });
+    return;
+  }
+
+  /* 普通文献 */
+  let items=LITDATA;
+  if(currentGroup!=='all'){
+    items=items.filter(d=>getGroup(d.n)===currentGroup);
+  }
+  if(searchTerm){
+    const s=searchTerm.toLowerCase();
+    items=items.filter(d=>
+      (d.author&&d.author.toLowerCase().includes(s))||
+      (d.title&&d.title.toLowerCase().includes(s))||
+      (d.cite&&d.cite.toLowerCase().includes(s))||
+      (d.zh&&d.zh.toLowerCase().includes(s))||
+      (d.gr&&d.gr.toLowerCase().includes(s))
+    );
+  }
+  count.textContent='共 '+items.length+' 条';
+  if(!items.length){
+    list.innerHTML='<p style="color:#999;padding:2rem;text-align:center;">未找到匹配的条目</p>';
+    return;
+  }
+  list.innerHTML=items.map(d=>{
+    const gr=d.gr?d.gr.replace(/</g,'&lt;'):'';
+    const zh=d.zh?d.zh.replace(/</g,'&lt;'):'';
+    return `<div class="lit-entry">
+      <div class="src">${d.cite||''}<span class="period">${d.period||''} · ${d.genre||''}</span></div>
+      ${gr?`<span class="gr">${gr}</span>`:''}
+      ${zh?`<div class="zh">${zh}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+/* 文献子页签 */
+document.querySelectorAll('.lit-tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.lit-tabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    currentGroup=b.dataset.group;
+    renderLit();
+  });
+});
+
+/* 搜索 */
+document.getElementById('litSearch').addEventListener('input',function(){
+  searchTerm=this.value.trim();
+  renderLit();
+});
+
+/* 初始渲染 */
+renderLit();
+
+/* ── 图片懒加载渐显 ── */
+const imgs=document.querySelectorAll('.imgbox img');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const img=e.target;
+      if(img.complete){img.classList.add('loaded');}
+      else{img.onload=()=>img.classList.add('loaded');}
+      obs.unobserve(img);
+    }
+  });
+},{rootMargin:'100px'});
+imgs.forEach(i=>obs.observe(i));
+</script>
+</body>
+</html>

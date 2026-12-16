@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -47,6 +47,104 @@ body{
   background:var(--navy-deep);
 }
 #landing.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+
+/* ── 开场视频强制播放层 ─────────────────── */
+#intro-video{
+  position:fixed;inset:0;z-index:120;background:#000;
+  display:none;align-items:center;justify-content:center;
+}
+#intro-video.show{display:flex;}
+#intro-video video{
+  width:100%;height:100%;object-fit:contain;background:#000;
+}
+#intro-video #introSkip{
+  position:absolute;right:1.6rem;bottom:1.6rem;z-index:2;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);
+  color:#fff;padding:.55rem 1.4rem;border-radius:6px;cursor:pointer;
+  font-family:var(--serif-cn);font-size:.9rem;letter-spacing:.1em;
+  backdrop-filter:blur(4px);transition:all .3s;
+}
+#intro-video #introSkip:hover{background:rgba(255,255,255,.25);}
+#intro-video #introProgress{
+  position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15);
+}
+#intro-video #introBar{
+  display:block;height:100%;width:0;background:var(--gold);transition:width .2s linear;
+}
+
+/* ── 扉页第零屏：神殿圣洁箴言（黑底白字） ── */
+#prelude-gr{
+  position:fixed;inset:0;z-index:130;background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem;cursor:pointer;transition:opacity 1s ease,visibility 1s;
+}
+#prelude-gr.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+#prelude-gr .gr-text{
+  font-family:var(--serif-gr);color:#fff;
+  font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:2.1;
+  text-align:center;max-width:900px;font-weight:600;
+  opacity:0;animation:preludeFade 2s .6s ease forwards;
+}
+#prelude-gr .cn-text{
+  font-family:var(--serif-cn);color:rgba(255,255,255,.92);
+  font-size:clamp(1.15rem,2.4vw,1.7rem);font-weight:700;
+  text-align:center;margin-top:2.6rem;letter-spacing:.12em;line-height:2;
+  opacity:0;animation:preludeFade 2s 1.8s ease forwards;
+}
+#prelude-gr .tap-hint{
+  position:absolute;bottom:2.2rem;color:rgba(255,255,255,.4);
+  font-size:.85rem;letter-spacing:.3em;font-family:var(--serif-cn);
+  opacity:0;animation:preludeFade 2s 3.2s ease forwards;
+}
+@keyframes preludeFade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── 扉页誓词屏（彼特拉克，黑底白字） ── */
+#prelude-oath{
+  position:fixed;inset:0;z-index:130;background:#000;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem;
+}
+#prelude-oath.show{display:flex;}
+#prelude-oath .oath-text{
+  font-family:var(--serif-cn);color:#fff;font-weight:700;
+  font-size:clamp(1.05rem,2.2vw,1.5rem);line-height:2.4;
+  text-align:center;max-width:760px;letter-spacing:.08em;
+  opacity:0;animation:preludeFade 1.6s .4s ease forwards;
+}
+#prelude-oath .oath-src{
+  font-family:var(--serif-cn);color:rgba(255,255,255,.55);
+  font-size:.95rem;letter-spacing:.2em;margin-top:1.8rem;
+  opacity:0;animation:preludeFade 1.6s 1.6s ease forwards;
+}
+#prelude-oath .oath-btns{
+  display:flex;flex-direction:column;gap:1.2rem;margin-top:3.2rem;align-items:center;
+  opacity:0;animation:preludeFade 1.6s 2.4s ease forwards;
+}
+#prelude-oath .oath-btns button{
+  min-width:300px;padding:1.1rem 2rem;border-radius:8px;cursor:pointer;
+  font-family:var(--serif-cn);font-weight:700;font-size:1.05rem;letter-spacing:.15em;
+  transition:all .35s;
+}
+#prelude-oath #oathEnter{
+  background:#fff;color:#000;border:2px solid #fff;
+}
+#prelude-oath #oathEnter:hover{background:transparent;color:#fff;}
+#prelude-oath #oathLeave{
+  background:transparent;color:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.35);
+}
+#prelude-oath #oathLeave:hover{border-color:rgba(255,255,255,.8);color:#fff;}
+
+/* 再会屏 */
+#farewell{
+  position:fixed;inset:0;z-index:140;background:#000;
+  display:none;align-items:center;justify-content:center;
+}
+#farewell.show{display:flex;}
+#farewell .fw-text{
+  color:#fff;font-family:var(--serif-cn);font-weight:700;
+  font-size:clamp(1.6rem,3.5vw,2.4rem);letter-spacing:.4em;text-align:center;
+}
 #landing .bg{
   position:absolute;inset:0;
   background:url('关于以弗所（城市）/网站首页背景.jpg') center/cover no-repeat;
@@ -759,6 +857,28 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
 </head>
 <body>
 
+<!-- ═══════════ 扉页第零屏：神殿圣洁箴言 ═══════════ -->
+<div id="prelude-gr">
+  <div class="gr-text">ἁγνὸν χρὴ ναοῖο θυώδεος ἐντὸς ἰόντα ἔμμεναι· ἁγνεία δ'ἐστὶ φρονεῖν ὅσια.</div>
+  <div class="cn-text">凡进入香火满盈的神殿之人，务必保持圣洁的思虑。</div>
+  <div class="tap-hint">点 击 任 意 处 继 续</div>
+</div>
+
+<!-- ═══════════ 扉页誓词屏：彼特拉克 ═══════════ -->
+<div id="prelude-oath">
+  <div class="oath-text">那些视先人文思为腐朽而有意鄙化，以迎合今人趣味的人，我诅咒他们四重死亡，在可怕的时间面前不留任何踪迹。打开殿门吧，朋友，这里只对有着同样思虑的人开放。</div>
+  <div class="oath-src">彼特拉克 · 书信集</div>
+  <div class="oath-btns">
+    <button id="oathEnter">我已入会</button>
+    <button id="oathLeave">我还没准备好，再会。</button>
+  </div>
+</div>
+
+<!-- ═══════════ 再会屏 ═══════════ -->
+<div id="farewell">
+  <div class="fw-text">再 会</div>
+</div>
+
 <!-- ═══════════ 首页：萨福诗扉 ═══════════ -->
 <div id="landing">
   <div class="bg"></div>
@@ -774,6 +894,13 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
   <div class="enter">
     <a id="enterBtn"><span class="gr">εἴσοδος</span>进入</a>
   </div>
+</div>
+
+<!-- ═══════════ 开场视频强制播放层 ═══════════ -->
+<div id="intro-video">
+  <video id="introPlayer" preload="auto" playsinline></video>
+  <button id="introSkip">跳过 »</button>
+  <div id="introProgress"><span id="introBar"></span></div>
 </div>
 
 <!-- ═══════════ 主页面 ═══════════ -->
@@ -2170,10 +2297,72 @@ document.getElementById('skipDialogue').addEventListener('click',function(){
   finishDialogue();
 });
 
-/* ── 进入首页 ── */
-document.getElementById('enterBtn').addEventListener('click',function(){
+/* ── 扉页第零屏 → 誓词屏 流程 ── */
+const preludeGr=document.getElementById('prelude-gr');
+const preludeOath=document.getElementById('prelude-oath');
+const farewell=document.getElementById('farewell');
+
+preludeGr.addEventListener('click',function(){
+  preludeGr.classList.add('hidden');
+  preludeOath.classList.add('show');
+});
+
+document.getElementById('oathEnter').addEventListener('click',function(){
+  preludeOath.classList.remove('show');
+  document.getElementById('landing').classList.remove('hidden');
+});
+
+document.getElementById('oathLeave').addEventListener('click',function(){
+  preludeOath.classList.remove('show');
+  farewell.classList.add('show');
+  setTimeout(()=>{ window.close(); },1800);
+});
+
+/* ── 进入首页（先强制播放开场视频） ── */
+const introEl=document.getElementById('intro-video');
+const introPlayer=document.getElementById('introPlayer');
+const introBar=document.getElementById('introBar');
+const introSkip=document.getElementById('introSkip');
+const introQueue=['opening/opening-01.mp4','opening/opening-02.mp4'];
+let introIdx=0;
+let introDone=false;
+
+function introFinish(){
+  if(introDone)return;
+  introDone=true;
+  introPlayer.pause();
+  introPlayer.removeAttribute('src');
+  introPlayer.load();
+  introEl.classList.remove('show');
   document.getElementById('landing').classList.add('hidden');
   showDialogue();
+}
+
+function introPlayNext(){
+  if(introIdx>=introQueue.length){ introFinish(); return; }
+  introPlayer.src=introQueue[introIdx];
+  const p=introPlayer.play();
+  if(p&&p.catch){ p.catch(()=>{ /* 自动播放被拦时等待用户点击 */ }); }
+}
+
+introPlayer.addEventListener('ended',()=>{
+  introIdx++;
+  introBar.style.width='0';
+  introPlayNext();
+});
+introPlayer.addEventListener('timeupdate',()=>{
+  if(introPlayer.duration){
+    introBar.style.width=(introPlayer.currentTime/introPlayer.duration*100)+'%';
+  }
+});
+
+introSkip.addEventListener('click',introFinish);
+
+document.getElementById('enterBtn').addEventListener('click',function(){
+  introIdx=0;
+  introDone=false;
+  introEl.classList.add('show');
+  introPlayNext();
 });
 
 /* ── Kallion沉浸式故事引擎 ── */

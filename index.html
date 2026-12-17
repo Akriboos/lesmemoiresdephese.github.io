@@ -649,6 +649,8 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
   border-radius:3px;font-family:var(--serif-cn);
   opacity:.7;
 }
+#dialogue-page .bubble.kallion .toggle-zh{color:#000000;}
+#dialogue-page .bubble.player .toggle-zh{color:#ffffff;}
 #dialogue-page .bubble .toggle-zh:hover{opacity:1;}
 #dialogue-page .bubble.zh-on .bubble-zh{display:block;}
 #dialogue-page .choices{
@@ -1952,7 +1954,7 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
     <h2>文献畅读
       <span class="gr">Ἀναγνωσματα · Ancient Testimonia</span>
     </h2>
-    <p class="lede">以弗所不是一座只有石头的城。以下收录了从古典炖锅语料库中检索整理的全部相关原句——希腊文原文在上，汉语译文在下。按主题分类，亦可在搜索框中检索。</p>
+    <p class="lede">以弗所不是一座只有石头的城。以下收录了从 TLG 以及 IG 中检索整理的全部相关原句——希腊文原文在上，汉语译文在下。按主题分类，亦可在搜索框中检索。</p>
 
     <div class="lit-search">
       <input type="text" id="litSearch" placeholder="搜索作者、书名或关键词……">
@@ -2249,7 +2251,7 @@ function renderChoices(){
   d.choices.forEach((c,i)=>{
     const btn=document.createElement('button');
     btn.className='choice-btn';
-    btn.innerHTML='<span class="choice-label">'+c.label+'</span>'+c.gr+'<button class="toggle-zh" style="background:none;border:1px solid #4a2a5a;color:#4a2a5a;padding:.15rem .5rem;font-size:.7rem;cursor:pointer;border-radius:3px;margin-left:.5rem;font-family:var(--serif-cn);">显示中译</button><span class="choice-zh" style="display:none;margin-top:.3rem;font-size:.85rem;color:#555;font-family:var(--serif-cn);">'+c.zh+'</span>';
+    btn.innerHTML='<span class="choice-label">'+c.label+'</span>'+c.gr+'<button class="toggle-zh" style="background:none;border:1px solid rgba(255,255,255,.5);color:#ffffff;padding:.15rem .5rem;font-size:.7rem;cursor:pointer;border-radius:3px;margin-left:.5rem;font-family:var(--serif-cn);">显示中译</button><span class="choice-zh" style="display:none;margin-top:.3rem;font-size:.85rem;color:rgba(255,255,255,.85);font-family:var(--serif-cn);">'+c.zh+'</span>';
     btn.querySelector('.toggle-zh').addEventListener('click',function(e){
       e.stopPropagation();
       const zh=btn.querySelector('.choice-zh');

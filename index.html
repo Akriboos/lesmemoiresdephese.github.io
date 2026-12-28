@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -831,39 +831,48 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
   padding:.25rem .7rem;
 }
 
-/* ── 还原图Lightbox ────────────────────── */
-#recon-lightbox{
-  position:fixed;inset:0;z-index:300;
-  background:rgba(0,0,0,.92);
-  display:none;align-items:center;justify-content:center;
-  flex-direction:column;
-  cursor:zoom-out;
+/* ── 关于城市：上为地图、下为驻足 ──────── */
+.city-map-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);
+  gap:1.6rem;align-items:start;
+  max-width:1200px;margin:0 auto;
 }
-#recon-lightbox.show{display:flex;}
-#recon-lightbox img{
-  max-width:90vw;max-height:70vh;
-  border-radius:4px;
-  box-shadow:0 10px 60px rgba(0,0,0,.6);
+.map-panel{
+  background:#fff;border:1px solid #e3ddd0;border-radius:4px;
+  overflow:hidden;box-shadow:0 6px 20px rgba(26,42,74,.08);
 }
-#recon-lightbox .recon-caption{
-  color:var(--cream);
-  margin-top:1.5rem;
-  text-align:center;
-  max-width:600px;
+.map-panel .mp-photo{height:230px;overflow:hidden;background:#0f1a30;}
+.map-panel .mp-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.map-panel .mp-body{padding:1.1rem 1.2rem 1.3rem;}
+.map-panel h3{font-size:1.1rem;letter-spacing:.08em;margin-bottom:.25rem;}
+.map-panel .gr-name{
+  font-family:var(--serif-gr);font-size:.78rem;color:var(--muted);
+  letter-spacing:.05em;margin-bottom:.8rem;
 }
-#recon-lightbox .recon-caption h3{
-  font-size:1.2rem;letter-spacing:.15em;
-  margin-bottom:.5rem;
+.map-panel p{font-size:.9rem;line-height:1.9;color:#444;text-align:justify;}
+.map-panel .mp-link{
+  display:none;margin-top:.9rem;font-size:.82rem;letter-spacing:.05em;
+  color:var(--wine);border-bottom:1px dashed rgba(139,41,66,.5);
+  cursor:pointer;padding-bottom:1px;
 }
-#recon-lightbox .recon-caption p{
-  font-size:.9rem;line-height:1.8;
-  opacity:.85;
+.map-panel .mp-link:hover{color:var(--wine-light);border-bottom-style:solid;}
+.map-hint{
+  text-align:center;color:var(--muted);font-size:.85rem;
+  margin-top:1rem;letter-spacing:.1em;
 }
-#recon-lightbox .recon-close{
-  position:absolute;top:1.5rem;right:1.8rem;
-  color:rgba(253,252,248,.8);
-  font-size:2rem;cursor:pointer;
-  line-height:1;
+.city-sub{margin-top:3.4rem;font-size:1.45rem;letter-spacing:.12em;}
+.city-sub span{
+  font-family:var(--serif-gr);font-size:.62em;color:var(--muted);
+  letter-spacing:.08em;margin-left:.6rem;
+}
+.map-interactive .landmark.active .pin{
+  background:var(--navy);transform:rotate(-45deg) scale(1.25);
+}
+.card.flash{box-shadow:0 0 0 3px rgba(139,41,66,.3);transition:box-shadow .5s;}
+@media(max-width:900px){
+  .city-map-wrap{grid-template-columns:1fr;}
+  .map-panel .mp-photo{height:200px;}
 }
 </style>
 </head>
@@ -921,14 +930,28 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
     </h2>
     <p class="lede">从爱琴海东岸的港湾到卡尔斯特河畔的平原，以弗所曾是伊奥尼亚最显赫的城邦之一。</p>
 
-    <!-- 双选项子菜单 -->
-    <div class="sub-nav">
-      <a id="sub-walk" class="active">跟随 Kallion</a>
-      <a id="sub-stop">定点驻足</a>
+    <!-- 上：交互地图（左）+ 图文面板（右／下方） -->
+    <h3 class="city-sub">跟随 Kallion 巡城<span>Περιηγησις</span></h3>
+    <div class="city-map-wrap">
+      <div class="map-interactive" id="mapBox">
+        <img class="map-bg" src="关于以弗所（城市）/以弗所城市布局2.png" alt="以弗所城市布局图">
+        <div class="nav-ball" id="navBall" style="left:50%;top:50%;"></div>
+        <!-- 地标由JS动态生成 -->
+      </div>
+      <aside class="map-panel">
+        <div class="mp-photo"><img id="mpImg" src="kallion.png" alt="地图所选地点"></div>
+        <div class="mp-body">
+          <h3 id="mpTitle">卡利翁的家</h3>
+          <div class="gr-name" id="mpGr">Οἰκος του Καλλιωνος</div>
+          <p id="mpDesc">卡利翁（Kallion）的宅邸——位于露台房屋上方未经发掘的山坡。他生于公元150年，师从哲学家索西帕特罗斯，坚信灵魂的不朽。</p>
+          <a class="mp-link" id="mpJump"></a>
+        </div>
+      </aside>
     </div>
+    <p class="map-hint">💡 拖动红色圆点漫游全城 · 点击酒红色图钉，右侧即显示该处图文</p>
 
-    <!-- 定点驻足（原城市图集） -->
-    <div id="city-stop" style="display:none;">
+    <!-- 下：定点驻足 -->
+    <h3 class="city-sub">定点驻足<span>Κατα Μερους</span></h3>
     <p class="lede">这里有阿尔忒弥斯神庙的圣火，有凯尔苏斯图书馆的书卷，有海港大剧院的回声——今与昔，在此重叠。点击任意图片可查看大图。</p>
 
     <div class="city-intro">
@@ -1111,20 +1134,7 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
         </div>
       </div>
     </div>
-    </div><!-- /city-stop -->
-
-    <!-- 跟随Kallion（交互地图） -->
-    <div id="city-walk">
-      <p class="lede">拖动红色导航球，在以弗所的遗址图上巡游。当你经过重要地标时，点击酒红色图钉即可查看该处的历史还原图。</p>
-      <div class="map-interactive" id="mapBox">
-        <img class="map-bg" src="关于以弗所（城市）/以弗所城市布局2.png" alt="以弗所城市布局图">
-        <div class="nav-ball" id="navBall" style="left:50%;top:50%;"></div>
-        <!-- 地标由JS动态生成 -->
-      </div>
-      <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:1rem;letter-spacing:.1em;">
-        💡 提示：拖动红色圆点漫游全城 · 点击酒红色图钉查看历史还原
-      </p>
-    </div>
+    </div><!-- /city-intro -->
 
   </section>
 
@@ -1832,16 +1842,6 @@ footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
   <div class="lb-caption" id="lightboxCaption"></div>
 </div>
 
-<!-- 还原图Lightbox -->
-<div id="recon-lightbox">
-  <span class="recon-close">×</span>
-  <img id="reconImg" src="">
-  <div class="recon-caption">
-    <h3 id="reconTitle"></h3>
-    <p id="reconDesc"></p>
-  </div>
-</div>
-
 <!-- 文献弹窗（介绍 ↔ 文献 互引） -->
 <div id="lit-modal">
   <div class="lit-card">
@@ -2276,20 +2276,6 @@ document.querySelectorAll('.imgbox').forEach(box=>{
 });
 lb.addEventListener('click',()=>lb.classList.remove('show'));
 
-/* ── 双选项子菜单切换 ── */
-const subStop=document.getElementById('sub-stop');
-const subWalk=document.getElementById('sub-walk');
-const cityStop=document.getElementById('city-stop');
-const cityWalk=document.getElementById('city-walk');
-subStop.addEventListener('click',()=>{
-  subStop.classList.add('active');subWalk.classList.remove('active');
-  cityStop.style.display='';cityWalk.style.display='none';
-});
-subWalk.addEventListener('click',()=>{
-  subWalk.classList.add('active');subStop.classList.remove('active');
-  cityWalk.style.display='';cityStop.style.display='none';
-});
-
 /* ── 交互地图：红点导航球拖动 ── */
 const navBall=document.getElementById('navBall');
 const mapBox=document.getElementById('mapBox');
@@ -2363,35 +2349,108 @@ const LANDMARKS=[
   {name:'阿尔忒弥斯神庙区域',x:15,y:6,img:'reconstructions/03_artemis_temple.jpg',desc:'古代世界七大奇迹之一，今日仅余一根孤柱。'},
 ];
 
+/* 地标补充：希腊名 · 对应的下方驻足卡片 */
+const LM_GR={
+  '凯尔苏斯图书馆':'Βιβλιοθηκη του Κελσου',
+  '图书馆广场':'Ἀγορα της Βιβλιοθηκης',
+  '哈德良门':'Πυλη του Ἁδριανου',
+  '安德罗克洛斯英雄墓':'Ἡρῳον του Ἀνδροκλου',
+  '八角亭':'Ὀκταγωνον',
+  '哈德良神庙':'Ναος του Ἁδριανου',
+  '瓦里乌斯浴场':'Βαλανειον του Οὐαριου',
+  '图拉真喷泉':'Κρηνη του Τραϊανου',
+  '库瑞忒斯大街':'Ὁδος των Κουρητων',
+  '梅米乌斯纪念碑':'Μνημειον Μεμμιου',
+  '胜利女神雕像':'Νικη',
+  '议事厅宴会厅':'Τρικλινιον',
+  '双碑神庙区':'Διπλοι Βωμοι',
+  '议会厅（Bouleuterion）':'Βουλευτηριον',
+  '音乐厅（Odeion）':'Ὠδειον',
+  '公民广场（Agora）':'Ἀγορα',
+  '多米提安神庙基座':'Ναος του Δομιτιανου',
+  '山坡住宅区':'Οἰκιες των Πλακιων',
+  '卡利翁的家':'Οἰκος του Καλλιωνος',
+  '阿尔忒弥斯神庙区域':'Ἀρτεμισιον'
+};
+const LM_CARD={
+  '凯尔苏斯图书馆':'凯尔苏斯图书馆',
+  '图书馆广场':'图书馆场景还原',
+  '哈德良门':'哈德良门',
+  '图拉真喷泉':'库瑞忒斯大街',
+  '库瑞忒斯大街':'库瑞忒斯大街',
+  '梅米乌斯纪念碑':'库瑞忒斯大街',
+  '胜利女神雕像':'胜利女神 Nike',
+  '议事厅宴会厅':'议会厅（Odeion）',
+  '议会厅（Bouleuterion）':'议会厅（Odeion）',
+  '音乐厅（Odeion）':'议会厅（Odeion）',
+  '山坡住宅区':'高级住宅区',
+  '阿尔忒弥斯神庙区域':'阿尔忒弥斯神庙'
+};
+
 /* 渲染地标 */
 const mapBoxEl=document.getElementById('mapBox');
+const mpImg=document.getElementById('mpImg');
+const mpTitle=document.getElementById('mpTitle');
+const mpDesc=document.getElementById('mpDesc');
+const mpGr=document.getElementById('mpGr');
+const mpJump=document.getElementById('mpJump');
+
+function cardByTitle(t){
+  const cards=document.querySelectorAll('#page-city .city-intro .card');
+  for(const c of cards){
+    const h=c.querySelector('h3');
+    if(h&&h.textContent.trim()===t)return c;
+  }
+  return null;
+}
+
+/* 点击图钉／走近地标 → 右侧面板显示图文（不弹窗） */
+function showLandmark(lm){
+  if(!lm)return;
+  mpImg.src=lm.img;
+  mpImg.alt=lm.name;
+  mpTitle.textContent=lm.name;
+  mpGr.textContent=LM_GR[lm.name]||'';
+  mpGr.style.display=LM_GR[lm.name]?'block':'none';
+  mpDesc.textContent=lm.desc;
+  const cardTitle=LM_CARD[lm.name];
+  if(cardTitle&&cardByTitle(cardTitle)){
+    mpJump.style.display='inline-block';
+    mpJump.textContent='↓ 在下方「定点驻足」中查看 · '+cardTitle;
+    mpJump.onclick=function(){
+      const c=cardByTitle(cardTitle);
+      if(!c)return;
+      c.scrollIntoView({behavior:'smooth',block:'center'});
+      c.classList.add('flash');
+      setTimeout(()=>c.classList.remove('flash'),1800);
+    };
+  }else{
+    mpJump.style.display='none';
+    mpJump.onclick=null;
+  }
+  document.querySelectorAll('#mapBox .landmark').forEach(x=>{
+    x.classList.toggle('active',x.dataset.name===lm.name);
+  });
+}
+
 LANDMARKS.forEach((lm,i)=>{
   const el=document.createElement('div');
   el.className='landmark'+(lm.name==='卡利翁的家'?' home-pin':'');
+  el.dataset.name=lm.name;
   el.style.left=lm.x+'%';
   el.style.top=lm.y+'%';
   el.innerHTML='<div class="pin"></div><div class="label">'+lm.name+'</div>';
   el.addEventListener('click',(e)=>{
     e.stopPropagation();
-    openRecon(lm);
+    showLandmark(lm);
   });
   mapBoxEl.appendChild(el);
 });
 
-/* 还原图Lightbox */
-const reconLb=document.getElementById('recon-lightbox');
-const reconImg=document.getElementById('reconImg');
-const reconTitle=document.getElementById('reconTitle');
-const reconDesc=document.getElementById('reconDesc');
-function openRecon(lm){
-  reconImg.src=lm.img;
-  reconTitle.textContent=lm.name;
-  reconDesc.textContent=lm.desc;
-  reconLb.classList.add('show');
-}
-reconLb.addEventListener('click',()=>reconLb.classList.remove('show'));
+/* 首屏默认展示 Kallion 的家 */
+showLandmark(LANDMARKS.find(l=>l.name==='卡利翁的家')||LANDMARKS[0]);
 
-/* ── 红点靠近地标自动检测 ── */
+/* ── 红点靠近地标自动切换右侧图文 ── */
 let autoOpened=null;
 function checkProximity(){
   if(isDragging)return;
@@ -2408,7 +2467,7 @@ function checkProximity(){
   }
   if(found&&found!==autoOpened){
     autoOpened=found;
-    openRecon(found);
+    showLandmark(found);
   }
   if(!found){autoOpened=null;}
 }
